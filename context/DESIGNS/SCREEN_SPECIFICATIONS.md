@@ -55,6 +55,8 @@ Add is a circular primary action raised at the center of the tab bar. It stays v
 
 **Greeting.** The header uses local device time: "Good Morning!" from 05:00 to 11:59 and "Good Afternoon!" from 12:00 to 17:59, each with the sun icon; "Good Evening!" from 18:00 to 04:59 uses the moon icon.
 
+**Current implementation.** The Dashboard tab currently renders the greeting, Dashboard title, and a calendar-marked month label fixed to November 2026. The label uses `formatDate("monthYear", new Date(2026, 10, 1))` from `apps/mobile/utils/date.ts`; this is not yet a functional month selector.
+
 **Two scopes.** "Now" figures do not change with the month, because balances have no history. "This month" figures follow the month control. `[stated]`
 
 **Regions, top to bottom.**
