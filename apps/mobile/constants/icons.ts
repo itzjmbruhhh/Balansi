@@ -7,6 +7,7 @@ import settingsOutlined from '@/assets/icons/outlined/settings-outlined.svg';
 import walletFilled from '@/assets/icons/filled/wallet-filled.svg';
 import walletOutlined from '@/assets/icons/outlined/wallet-outlined.svg';
 import addFilled from '@/assets/icons/filled/add-filled.svg';
+import calendarOutlined from '@/assets/icons/outlined/calendar-outlined.svg';
 
 export const icons = {
   homeFilled,
@@ -17,7 +18,8 @@ export const icons = {
   settingsOutlined,
   walletFilled,
   walletOutlined,
-  addFilled
+  addFilled,
+  calendarOutlined,
 } as const;
 
 export type IconKey = keyof typeof icons;
