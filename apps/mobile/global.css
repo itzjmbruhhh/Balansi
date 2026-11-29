@@ -165,7 +165,7 @@
   /* Typography tokens */
   --font-hero: var(--typography-font-family);
   --text-hero-size: var(--typography-hero-font-size);
-  --text-subtitle-size: var(--typography-subtitle-font-size);
+  --text-subtitle-size: var(--typography-delta-font-size);
 }
 
 @layer components {
