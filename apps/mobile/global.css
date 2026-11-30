@@ -175,6 +175,7 @@
   --font-hero: var(--typography-font-family);
   --text-hero-size: var(--typography-hero-font-size);
   --text-subtitle-size: var(--typography-delta-font-size);
+  --font-nunito: var(--typography-font-family);
 }
 
 @layer components {
@@ -205,6 +206,14 @@
       var(--palette-oak-500) 55%,
       var(--palette-oak-600) 100%,
     );
+  }
+
+  .home-summary-card-title {
+    @apply text-subtitle-size font-nunito font-[500] tracking-wide text-palette-oak-50;
+  }
+
+  .home-summary-card-value {
+    @apply text-hero-size font-nunito font-[900] tracking-wider text-palette-oak-50;
   }
 
   .home-summary-card-orb {

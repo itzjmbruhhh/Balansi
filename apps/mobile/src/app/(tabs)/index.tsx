@@ -44,13 +44,11 @@ export default function Index() {
           <View pointerEvents="none" className="home-summary-card-orb-2" />
         </View>
         <View className="flex-row items-center gap-2">
-          <PiggyBankIcon
-            width={24}
-            height={24}
-            accessible={false}
-            color={"#9b6fd4"}
-          />
-          <Text className="text-white">Total Owned</Text>
+          <PiggyBankIcon width={20} height={20} accessible={false} />
+          <Text className="home-summary-card-title">Total Owned</Text>
+        </View>
+        <View>
+          <Text className="home-summary-card-value">$ 1,234.56</Text>
         </View>
       </View>
       {/* Summary Card End */}
