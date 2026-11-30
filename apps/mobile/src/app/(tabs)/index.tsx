@@ -43,10 +43,12 @@ export default function Index() {
 
       {/* Summary Card */}
       <View className="home-summary-card">
+        {/* Summary Orb */}
         <View pointerEvents="none" className="home-summary-card-orb">
           <View pointerEvents="none" className="home-summary-card-orb-2" />
         </View>
 
+        {/* Summary Title */}
         <View className="flex-row items-center mb-1">
           <View className="flex-row items-center gap-2">
             <PiggyBankIcon width={20} height={20} accessible={false} />
@@ -65,8 +67,21 @@ export default function Index() {
           </Pressable>
         </View>
 
+        {/* Summary Value */}
         <View>
           <Text className="home-summary-card-value">$ 1,234.56</Text>
+        </View>
+
+        {/* Summary Income and Expenses */}
+        <View className="summary-income-expenses-container">
+          <View className="border-1 border-blue-400 w-[50%]">
+            <Text>Leftover this Month</Text>
+            <Text>$ 1,234.56</Text>
+          </View>
+          <View className="border-1 border-green-400 w-[50%]">
+            <Text>Expenses this Month</Text>
+            <Text>$ 1,234.56</Text>
+          </View>
         </View>
       </View>
       {/* Summary Card End */}
