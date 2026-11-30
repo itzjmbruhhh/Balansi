@@ -212,6 +212,10 @@
     @apply text-subtitle-size font-nunito font-[500] tracking-wide text-palette-oak-50;
   }
 
+  .home-summary-card-action {
+    @apply absolute right-0 top-[-0.5rem] z-10 size-11 items-center justify-center active:opacity-70;
+  }
+
   .home-summary-card-value {
     @apply text-hero-size font-nunito font-[900] tracking-wider text-palette-oak-50;
   }
