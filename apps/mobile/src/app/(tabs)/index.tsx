@@ -2,10 +2,42 @@ import { Pressable, Text, View } from "react-native";
 import ScreenContainer from "../../components/layout/ScreenContainer";
 import { getTimeGreeting } from "@/utils/greeting";
 import { formatDate } from "@/utils/date";
+import { formatPeso, getDashboardSummary } from "@/utils/dashboard";
 import { icons } from "@/constants/icons";
+import { mockDashboardData } from "@/constants/mock";
 import { useRouter } from "expo-router";
 
-const DISPLAYED_MONTH = new Date(2026, 10, 1);
+const selectedMonth = new Date(`${mockDashboardData.selected_month}T00:00:00`);
+const { totalOwnedMinor, monthlyIncomeMinor, monthlyExpensesMinor } =
+  getDashboardSummary(
+    mockDashboardData.accounts,
+    mockDashboardData.actual_transactions,
+    mockDashboardData.selected_month,
+  );
+
+function SummaryMetric({
+  label,
+  amount,
+  icon: MetricIcon,
+  amountClassName,
+  columnClassName,
+}: {
+  label: string;
+  amount: number;
+  icon: typeof icons.greenArrowUpwardFilled;
+  amountClassName: string;
+  columnClassName: string;
+}) {
+  return (
+    <View className={columnClassName}>
+      <Text className="summary-income-expenses-label">{label}</Text>
+      <View className="summary-income-expenses-amount-row">
+        <MetricIcon width={24} height={24} accessible={false} />
+        <Text className={amountClassName}>{formatPeso(amount)}</Text>
+      </View>
+    </View>
+  );
+}
 
 export default function Index() {
   const router = useRouter();
@@ -13,8 +45,6 @@ export default function Index() {
   const CalendarIcon = icons.calendarOutlined;
   const PiggyBankIcon = icons.piggyBankFilled;
   const ArrowForwardIcon = icons.arrowForwardFilled;
-  const GreenArrowUpwardIcon = icons.greenArrowUpwardFilled;
-  const RedArrowDownwardIcon = icons.redArrowDownwardFilled;
 
   return (
     <ScreenContainer className="bg-background">
@@ -33,7 +63,7 @@ export default function Index() {
               color={"#9b6fd4"}
             />
             <Text className="home-header-greeting">
-              {formatDate("monthYear", DISPLAYED_MONTH)}
+              {formatDate("monthYear", selectedMonth)}
             </Text>
           </View>
         </View>
@@ -71,30 +101,28 @@ export default function Index() {
 
         {/* Summary Value */}
         <View>
-          <Text className="home-summary-card-value">$ 1,234.56</Text>
+          <Text className="home-summary-card-value">
+            {formatPeso(totalOwnedMinor)}
+          </Text>
         </View>
 
         {/* Summary Income and Expenses */}
         <View className="summary-income-expenses-container">
-          <View className="summary-income-expenses-column">
-            <Text className="summary-income-expenses-label">
-              Income this Month
-            </Text>
-            <View className="summary-income-expenses-amount-row">
-              <GreenArrowUpwardIcon width={24} height={24} accessible={false} />
-              <Text className="summary-income-amount">$ 1,234.56</Text>
-            </View>
-          </View>
+          <SummaryMetric
+            label="Income this Month"
+            amount={monthlyIncomeMinor}
+            icon={icons.greenArrowUpwardFilled}
+            amountClassName="summary-income-amount"
+            columnClassName="summary-income-expenses-column"
+          />
           <View className="summary-income-expenses-divider" />
-          <View className="summary-income-expenses-column-end">
-            <Text className="summary-income-expenses-label">
-              Expenses this Month
-            </Text>
-            <View className="summary-income-expenses-amount-row">
-              <RedArrowDownwardIcon width={24} height={24} accessible={false} />
-              <Text className="summary-expense-amount">$ 1,234.56</Text>
-            </View>
-          </View>
+          <SummaryMetric
+            label="Expenses this Month"
+            amount={monthlyExpensesMinor}
+            icon={icons.redArrowDownwardFilled}
+            amountClassName="summary-expense-amount"
+            columnClassName="summary-income-expenses-column-end"
+          />
         </View>
       </View>
       {/* Summary Card End */}
