@@ -1,6 +1,6 @@
 # Balansi: Screen Specifications
 
-> **Scope:** sign-in and sign-up, dashboard, the analytics figures on that dashboard, the add-transaction sheet (Tier A, fully specified), and the Categories, Category detail, Accounts, and Profile screens (Tier B, low fidelity). Sign-in/sign-up are implemented; the signed-in finance screens remain placeholders. Apart from auth and current navigation facts, these specs are product direction, not implemented behavior.
+> **Scope:** sign-in and sign-up, dashboard, the analytics figures on that dashboard, the add-transaction sheet (Tier A, fully specified), and the Categories, Category detail, Accounts, and Profile screens (Tier B, low fidelity). Sign-in/sign-up are implemented; the Dashboard has a partial summary backed by mock data, while the other signed-in finance screens remain placeholders. Apart from auth, the mock summary, and current navigation facts, these specs are product direction, not implemented behavior.
 > **Tokens:** `DESIGN_TOKENS.md`. **Parts:** `COMPONENT_INVENTORY.md`. **Direction:** `DESIGN_BRIEF.md`.
 > **Tags:** `[stated]` from `PRD.md` or approved by the owner in Phase 3. `[proposed]` my draft, not yet approved.
 > **Out of scope:** yearly view, debts, AI, edit and delete.
@@ -29,7 +29,7 @@ Overlays
 
 Current destinations are Dashboard (`index`), Categories, Accounts, and Settings, with a center Add action slot. The tab metadata and icon mapping live in `apps/mobile/constants/data.ts` and `constants/icons.ts`; the bar uses theme variables for active/inactive tint, surface, and border. It overlays tab screens at the bottom edge with a fixed 65pt height and does not reserve the device bottom inset, allowing the iOS Home indicator to overlap it. Screen content continues to respect safe areas. The operating system controls the indicator's appearance and opacity. Navigation SVGs have filled and outlined variants. Settings is the current destination for theme controls and sign out. Profile remains the planned product destination; it has not replaced Settings in the route tree.
 
-The Dashboard tab route is `apps/mobile/src/app/(tabs)/index.tsx`; it, Categories, and Accounts currently render placeholder labels. There is no separate dashboard feature screen. The onboarding route was removed, and the Dashboard no longer links to it. The tab bar includes a raised center Add action that opens the Add transaction placeholder route.
+The Dashboard tab route is `apps/mobile/src/app/(tabs)/index.tsx`; it renders the mock-driven summary described in section 3, not a separate dashboard feature screen. Categories and Accounts render placeholder labels, and Add opens a placeholder transaction route. The onboarding route was removed, and the Dashboard no longer links to it. The tab bar includes a raised center Add action.
 
 Add is a circular primary action raised at the center of the tab bar. It stays visible across tab destinations and opens the Add transaction route. It is a floating action, not a fifth tab.
 
@@ -55,7 +55,7 @@ Add is a circular primary action raised at the center of the tab bar. It stays v
 
 **Greeting.** The header uses local device time: "Good Morning!" from 05:00 to 11:59 and "Good Afternoon!" from 12:00 to 17:59, each with the sun icon; "Good Evening!" from 18:00 to 04:59 uses the moon icon.
 
-**Current implementation.** The Dashboard tab currently renders the greeting, Dashboard title, a calendar-marked month label fixed to November 2026, and a Total Owned card placeholder. The label uses `formatDate("monthYear", new Date(2026, 10, 1))` from `apps/mobile/utils/date.ts`; this is not yet a functional month selector. The card uses the Oak diagonal gradient and clipped lower-right half-circle in `DESIGN_TOKENS.md`; its top-right arrow opens the Accounts tab. The comparison row shows income in green with an upward arrow and expenses in red with a downward arrow.
+**Current implementation.** The Dashboard tab renders a time-based greeting, Dashboard title, a calendar-marked month label fixed to November 2026, and a Total Owned card. The date comes from `mockDashboardData.selected_month` in `apps/mobile/constants/mock.ts`; it is not a functional month selector. `getDashboardSummary` in `apps/mobile/utils/dashboard.ts` calculates the total from fixture account balances and monthly income/expenses from fixture actual transactions. These are mock values, not data belonging to the signed-in user, and are not fetched or persisted. The card uses the Oak diagonal gradient and clipped lower-right half-circle in `DESIGN_TOKENS.md`; its top-right arrow opens the Accounts tab. The comparison row shows income in green with an upward arrow and expenses in red with a downward arrow.
 
 **Two scopes.** "Now" figures do not change with the month, because balances have no history. "This month" figures follow the month control. `[stated]`
 

@@ -2,7 +2,7 @@
 
 > **Purpose:** describe how Balansi's apps, shared packages, and services fit together.
 > **Not here:** product behavior (`PRD.md`), code conventions (`RULES.md`), data invariants (`SCHEMA.md`), or stack rationale (`RECOMMENDED.md`).
-> **Status:** The Expo app has a working Clerk client-side authentication flow, an initial signed-in tab shell, and an early Supabase client setup. Finance screens and data access are not implemented. Planned components below are not implemented unless marked current.
+> **Status:** The Expo app has a working Clerk client-side authentication flow, an initial signed-in tab shell, a Dashboard summary populated from a local mock fixture, and an early Supabase client setup. Finance screens backed by user data and data access are not implemented. Planned components below are not implemented unless marked current.
 > **Conflict order:** follow `RULES.md`. Record conflicts here rather than silently choosing a design.
 
 ---
@@ -14,9 +14,9 @@
 - `(auth)/SignIn.tsx` and `(auth)/SignUp.tsx` implement custom email/password screens. Sign-up requires a username and email verification; sign-in includes password reset and supported email, phone, TOTP, and backup-code verification steps. Shared NativeWind UI and validation live in `src/components/auth/AuthUI.tsx`.
 - The Settings tab exposes sign-out. The flow requires `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY`; the app renders a setup message when it is missing.
 - The signed-in tab bar is generated from `apps/mobile/constants/data.ts` and uses SVG icon components mapped in `apps/mobile/constants/icons.ts`. Filled and outlined SVGs are transformed by `react-native-svg-transformer`; their configured source colors are replaced with `currentColor` so the tab tint can follow the active theme. The destinations are Dashboard (`index`), Categories, Accounts, and Settings, with a center Add action slot that opens the Add transaction route.
-- The tab bar reads primary, muted, surface, and border colors through `useNativeVariable`. It is absolutely positioned over tab screens at the bottom edge, with a fixed 65pt height and 4pt bottom padding; it does not reserve space for the device bottom inset, so the bar can extend behind the iOS Home indicator. Its appearance and opacity remain system controlled. The Dashboard tab route (`src/app/(tabs)/index.tsx`) currently renders a partial header with a time-based greeting, a fixed November 2026 label, and the Dashboard title; its financial figures and analytics are not implemented. Categories, Accounts, and Add remain placeholders. Profile and finance flows are not implemented.
+- The tab bar reads primary, muted, surface, and border colors through `useNativeVariable`. It is absolutely positioned over tab screens at the bottom edge, with a fixed 65pt height and 4pt bottom padding; it does not reserve space for the device bottom inset, so the bar can extend behind the iOS Home indicator. Its appearance and opacity remain system controlled. The Dashboard tab route (`src/app/(tabs)/index.tsx`) shows a time-based greeting, the fixed November 2026 month from `constants/mock.ts`, and a Total Owned card with account-balance, monthly-income, and monthly-expense figures derived from that fixture by `utils/dashboard.ts`. These are mock values, not the signed-in user's finance data; there is no data fetch or month selection. Categories, Accounts, and Add remain placeholders. Profile and finance data flows are not implemented.
 - The raised Add tab control and its Reanimated press feedback live in `apps/mobile/src/components/navigation/AddTabBarButton.tsx`; `(tabs)/_layout.tsx` declares route order and delegates the control rendering to this component.
-- `apps/mobile/utils/date.ts` provides Day.js-based display formatting through `formatDate`. It supports `numeric` (`MM/DD/YYYY`), `text` (`MMMM D, YYYY`), and `monthYear` (`MMMM YYYY`) formats, and defaults to the current date when no date is passed. The Dashboard currently passes a fixed November 1, 2026 date for its month label.
+- `apps/mobile/utils/date.ts` provides Day.js-based display formatting through `formatDate`. It supports `numeric` (`MM/DD/YYYY`), `text` (`MMMM D, YYYY`), and `monthYear` (`MMMM YYYY`) formats, and defaults to the current date when no date is passed. The Dashboard formats the fixed `selected_month` value from `constants/mock.ts` for its month label.
 - `apps/mobile/utils/supabase.ts` creates a Supabase client from `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_KEY`, with AsyncStorage configured for Supabase Auth session persistence. It does not forward Clerk session tokens, and there are no repositories, queries, or finance data mutations.
 - The root `.env.example` documents `EXPO_PUBLIC_SUPABASE_ANON_KEY`, while the client reads `EXPO_PUBLIC_SUPABASE_KEY`; reconcile the example and client before configuring Supabase access. Do not inspect local `.env` files.
 - The repository contains `supabase/config.toml`, but no migrations or `seed.sql`; the local config currently names `./seed.sql` as a seed path. Supabase and Clerk provider settings may also be configured externally; no app-level Clerk-to-Supabase integration is present.
@@ -37,10 +37,11 @@
 │       ├── app.json                # Expo app configuration
 │       ├── package.json            # Mobile dependencies and scripts
 │       ├── global.css               # Tailwind / NativeWind entry point
-│       ├── constants/               # Tab destinations and SVG icon registry
+│       ├── constants/               # Tab destinations, SVG icon registry, and dashboard mock fixture
 │       ├── assets/icons/            # Filled and outlined tab SVGs
 │       ├── utils/
 │       │   ├── date.ts              # Day.js-based date display formats
+│       │   ├── dashboard.ts         # Dashboard totals and peso formatting
 │       │   ├── greeting.ts          # Time-based dashboard greeting
 │       │   └── supabase.ts          # Current Supabase client setup
 │       └── src/
