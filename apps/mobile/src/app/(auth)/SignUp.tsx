@@ -102,7 +102,7 @@ export default function SignUp() {
   return (
     <AuthShell>
       <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <ScrollView className="flex-1" keyboardShouldPersistTaps="handled" contentContainerClassName="flex-grow pb-8">
+        <ScrollView className="flex-1" keyboardShouldPersistTaps="handled" contentContainerClassName="flex-grow pb-8" showsVerticalScrollIndicator={false}>
           <AuthBrand />
           <AuthHeading
             title={step === "verification" ? "Confirm your email" : "Make room for clarity"}

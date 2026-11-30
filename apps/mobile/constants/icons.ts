@@ -8,6 +8,7 @@ import walletFilled from '@/assets/icons/filled/wallet-filled.svg';
 import walletOutlined from '@/assets/icons/outlined/wallet-outlined.svg';
 import addFilled from '@/assets/icons/filled/add-filled.svg';
 import calendarOutlined from '@/assets/icons/outlined/calendar-outlined.svg';
+import piggyBankFilled from '@/assets/icons/filled/piggy-bank-filled.svg';
 
 export const icons = {
   homeFilled,
@@ -20,6 +21,7 @@ export const icons = {
   walletOutlined,
   addFilled,
   calendarOutlined,
+  piggyBankFilled,
 } as const;
 
 export type IconKey = keyof typeof icons;

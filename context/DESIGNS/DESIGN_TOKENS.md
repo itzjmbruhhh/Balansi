@@ -4,7 +4,7 @@
 > **Source of values:** `DESIGNS/DESIGN.md`. **Role names:** `DESIGN.md`.
 > **Authority:** after these variables exist in `apps/mobile/global.css`, the code wins (`DESIGN.md`).
 > **Implementation status:** `global.css` currently defines a subset of the semantic color and typography variables used by the app. Many component, chart, spacing, radius, border, motion, and shadow values below remain design tokens only; do not assume they are implemented.
-> **Phase 3 changes:** gradient removed. Chart tokens are named by purpose. Three text-contrast tokens added (`[proposed]`, pending a real contrast check).
+> **Current treatment:** the Dashboard Total Owned card is the only gradient surface. Chart tokens are named by purpose. Three text-contrast tokens added (`[proposed]`, pending a real contrast check).
 
 Names are roles. Reference hue names sit in the Notes column so the values stay traceable.
 
@@ -18,6 +18,7 @@ Names are roles. Reference hue names sit in the Notes column so the values stay 
 |---|---|---|---|
 | `brand` | `#5A2B82` | `#5A2B82` | Structure, secondary button, month summary card fill. Reference: Acorns Oak |
 | `brand-pressed` | `#47206A` | `#47206A` | Pressed secondary button |
+| `oak-bright` | `#7B43A8` | `#7B43A8` | Top-left color stop on the Dashboard Total Owned card only |
 | `brand-soft` | `#C8AEDF` | `#C8AEDF` | Dark-mode outline border and text |
 | `brand-wash` | `#F1ECF7` | `#2A1E3A` | Pressed outline fill |
 | `outline-brand` | `#5A2B82` | `#C8AEDF` | Outline button border and label |
@@ -71,9 +72,9 @@ Donut order is the table order, so every neighbor pair differs clearly, includin
 
 Verify the dark-mode `chart-savings` slice against `surface` once the donut exists. Lighten it for dark mode if it disappears.
 
-### No gradients
+### Dashboard Total Owned card
 
-Balansi uses no gradient fills. The month summary card is a solid `brand` fill. `[stated]`
+The current Dashboard Total Owned card uses a 135-degree Oak gradient from `oak-bright` through `brand` to `brand-pressed`, plus a translucent Lilac half-circle clipped at the lower right. This makes the account summary the focal surface while keeping the rest of the dashboard calm. The proposed month summary card remains a solid `brand` fill. `[stated]`
 
 ## 2. Type
 

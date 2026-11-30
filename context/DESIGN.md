@@ -22,14 +22,14 @@ There is currently no Tokens Studio JSON export in the repository; `DESIGN_TOKEN
 
 ## What the adaptation preserves
 
-The design set studies Acorns' calm, rounded, number-led dashboard and reuses its purple and green palette, type scale, spacing, radii, and selected component patterns. The palette is an owner-stated starting point. Balansi uses no gradients.
+The design set studies Acorns' calm, rounded, number-led dashboard and reuses its purple and green palette, type scale, spacing, radii, and selected component patterns. The palette is an owner-stated starting point. The current Dashboard Total Owned card is the only gradient surface: an Oak diagonal with a clipped lower-right half-circle, used to give the account summary a focal treatment.
 
 The mapping changes the meaning of the reference components. These are product design decisions, not claims about the current app:
 
 - Portfolio total becomes **Total owned**, the sum of account balances, with a "Balances as of" line.
 - The gain line becomes **Left over this month**, actual income minus actual expenses, in a "This month" section with the month control. Expected amounts are excluded.
 - The allocation donut represents account balances by purpose, rather than investment holdings.
-- The summary card, now a solid Oak fill, compares actual and expected expenses for the selected month.
+- The proposed monthly summary card uses a solid Oak fill to compare actual and expected expenses for the selected month.
 - The large amount entry and bottom-sheet pattern support adding a transaction.
 - Navigation uses Dashboard, Categories, Accounts, and Profile tabs, plus a floating Add pill.
 
@@ -55,7 +55,7 @@ The figures have distinct meanings and scopes. Total owned and the purpose donut
 | Theme default | Follows the system theme |
 | Logo | The word "Balansi" in Nunito Sans for now; no generated symbol |
 | Edit and delete | Out of this pass; Category detail lists transactions only |
-| Gradient | Removed everywhere; the summary card is a solid Oak fill |
+| Gradient | Limited to the current Dashboard Total Owned card; the proposed monthly summary card remains solid Oak |
 | Text contrast | `[proposed]` extra tokens `action-text`, `positive-text`, `negative-text` for light mode, pending a real contrast check |
 
 ## How to use the generated specifications

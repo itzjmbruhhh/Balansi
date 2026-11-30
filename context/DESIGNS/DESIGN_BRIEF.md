@@ -16,7 +16,7 @@ The MVP tracks spending. It does not forecast, scan receipts, or convert currenc
 
 ## 2. Personality
 
-Warm, calm, and plain. One heavy number leads the dashboard. Surfaces stay flat and lilac-white in light mode, deep aubergine in dark mode. Color shows up only where it means something: Oak purple for brand and structure, Acorn Green for the primary action and for positive money. There are no gradients. `[stated]` Rounded type, tabular amounts, and pill buttons are `[proposed]`.
+Warm, calm, and plain. One heavy number leads the dashboard. Surfaces stay flat and lilac-white in light mode, deep aubergine in dark mode. Color shows up only where it means something: Oak purple for brand and structure, Acorn Green for the primary action and for positive money. The current Dashboard Total Owned card alone uses an Oak diagonal gradient with a clipped lower-right half-circle to make the account summary the focal surface. `[stated]` Rounded type, tabular amounts, and pill buttons are `[proposed]`.
 
 Copy names the figure and the next action. Short and specific. `[proposed]`
 
@@ -38,7 +38,7 @@ Dials: ENERGY 2 / RHYTHM 2 / MOTION 2. Motion is a donut sweep on load and a num
 
 ## 4. Left behind
 
-Acorns naming, Round-Ups, Found Money, acorn and oak illustrations, investing words, any `$`, and the gradient. The reference tab names (Invest, Later, Spend, Earn, Profile) stay in the reference.
+Acorns naming, Round-Ups, Found Money, acorn and oak illustrations, investing words, any `$`, and its Round-Ups-specific treatment. The reference tab names (Invest, Later, Spend, Earn, Profile) stay in the reference.
 
 Expenses use the normal text color. Red is for a negative left over, not for every expense. `[stated]`
 
