@@ -4,10 +4,12 @@
 > **Look:** `DESIGN_TOKENS.md`. **Where they sit:** `SCREEN_SPECIFICATIONS.md`.
 > **Source anatomy:** `DESIGNS/DESIGN.md` sections 4 and 6. Balansi names and content overrides are in `DESIGN.md`.
 > **Tags:** `[stated]` owner-approved (Phase 3). `[proposed]` draft.
-> **Out of scope:** partner-brand rows, notification bell, milestone illustrations, projection charts, invest range switch (1D / 1W / 1Y), gradients.
+> **Out of scope:** partner-brand rows, notification bell, milestone illustrations, projection charts, invest range switch (1D / 1W / 1Y), gradients outside the current Dashboard Total Owned card.
 > **Implementation status:** the shared auth controls and initial tab bar exist. The other components below describe design targets unless explicitly labeled current; they are not evidence that the corresponding screens or finance flows are implemented.
 
 Variants listed here are the ones the reference already defines, plus the Tier B additions in section 15. No extra visual styles.
+
+The current Dashboard Total Owned card uses the Oak gradient and clipped lower-right half-circle in `DESIGN_TOKENS.md`. The proposed month summary card below remains a separate, solid-brand treatment.
 
 ---
 
