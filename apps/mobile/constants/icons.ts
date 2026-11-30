@@ -10,6 +10,8 @@ import addFilled from '@/assets/icons/filled/add-filled.svg';
 import calendarOutlined from '@/assets/icons/outlined/calendar-outlined.svg';
 import piggyBankFilled from '@/assets/icons/filled/piggy-bank-filled.svg';
 import arrowForwardFilled from '@/assets/icons/filled/arrow-forward-filled.svg';
+import greenArrowUpwardFilled from '@/assets/icons/filled/green-arrow_upward-filled.svg';
+import redArrowDownwardFilled from '@/assets/icons/filled/red-arrow-downward-filled.svg';
 
 export const icons = {
   homeFilled,
@@ -24,6 +26,8 @@ export const icons = {
   calendarOutlined,
   piggyBankFilled,
   arrowForwardFilled,
+  greenArrowUpwardFilled,
+  redArrowDownwardFilled,
 } as const;
 
 export type IconKey = keyof typeof icons;

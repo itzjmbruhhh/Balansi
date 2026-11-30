@@ -40,7 +40,7 @@ Dials: ENERGY 2 / RHYTHM 2 / MOTION 2. Motion is a donut sweep on load and a num
 
 Acorns naming, Round-Ups, Found Money, acorn and oak illustrations, investing words, any `$`, and its Round-Ups-specific treatment. The reference tab names (Invest, Later, Spend, Earn, Profile) stay in the reference.
 
-Expenses use the normal text color. Red is for a negative left over, not for every expense. `[stated]`
+On the Dashboard summary card, income is green with an upward arrow and expenses are red with a downward arrow. Elsewhere expenses use the normal text color; red also marks a negative left over. `[stated]`
 
 ## 5. Themes
 

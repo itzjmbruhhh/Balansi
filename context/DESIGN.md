@@ -33,7 +33,7 @@ The mapping changes the meaning of the reference components. These are product d
 - The large amount entry and bottom-sheet pattern support adding a transaction.
 - Navigation uses Dashboard, Categories, Accounts, and Profile tabs, plus a floating Add pill.
 
-Acorns-specific names, investing language, `$` amounts, growth illustrations, and partner cashback content do not carry into Balansi. Use pesos. Expenses use the normal text color; green marks positive amounts and red marks a negative monthly leftover.
+Acorns-specific names, investing language, `$` amounts, growth illustrations, and partner cashback content do not carry into Balansi. Use pesos. On the dashboard summary card, income is green with an upward arrow and expenses are red with a downward arrow. Elsewhere expenses use the normal text color; green marks positive amounts and red marks a negative monthly leftover.
 
 ## Product context and boundaries
 

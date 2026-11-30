@@ -13,6 +13,8 @@ export default function Index() {
   const CalendarIcon = icons.calendarOutlined;
   const PiggyBankIcon = icons.piggyBankFilled;
   const ArrowForwardIcon = icons.arrowForwardFilled;
+  const GreenArrowUpwardIcon = icons.greenArrowUpwardFilled;
+  const RedArrowDownwardIcon = icons.redArrowDownwardFilled;
 
   return (
     <ScreenContainer className="bg-background">
@@ -74,13 +76,24 @@ export default function Index() {
 
         {/* Summary Income and Expenses */}
         <View className="summary-income-expenses-container">
-          <View className="border-1 border-blue-400 w-[50%]">
-            <Text>Leftover this Month</Text>
-            <Text>$ 1,234.56</Text>
+          <View className="summary-income-expenses-column">
+            <Text className="summary-income-expenses-label">
+              Income this Month
+            </Text>
+            <View className="summary-income-expenses-amount-row">
+              <GreenArrowUpwardIcon width={24} height={24} accessible={false} />
+              <Text className="summary-income-amount">$ 1,234.56</Text>
+            </View>
           </View>
-          <View className="border-1 border-green-400 w-[50%]">
-            <Text>Expenses this Month</Text>
-            <Text>$ 1,234.56</Text>
+          <View className="summary-income-expenses-divider" />
+          <View className="summary-income-expenses-column-end">
+            <Text className="summary-income-expenses-label">
+              Expenses this Month
+            </Text>
+            <View className="summary-income-expenses-amount-row">
+              <RedArrowDownwardIcon width={24} height={24} accessible={false} />
+              <Text className="summary-expense-amount">$ 1,234.56</Text>
+            </View>
           </View>
         </View>
       </View>

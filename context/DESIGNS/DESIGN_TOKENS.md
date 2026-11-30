@@ -76,6 +76,8 @@ Verify the dark-mode `chart-savings` slice against `surface` once the donut exis
 
 The current Dashboard Total Owned card uses a 135-degree Oak gradient from `oak-bright` through `brand` to `brand-pressed`, plus a translucent Lilac half-circle clipped at the lower right. This makes the account summary the focal surface while keeping the rest of the dashboard calm. The proposed month summary card remains a solid `brand` fill. `[stated]`
 
+In the Total Owned card's monthly comparison row, income amounts and the upward arrow use `#84D962`; expense amounts and the downward arrow use `#FF6B6B`.
+
 ## 2. Type
 
 Family: Nunito Sans. Money uses tabular figures. `[proposed]` The app does not currently bundle or load Nunito Sans font files, so rendered text uses the platform fallback until font loading is implemented.

@@ -237,7 +237,37 @@
   }
 
   .summary-income-expenses-container {
-    @apply flex-row items-center justify-between mt-2 border-t-1 border-palette-oak-50/50 pt-2;
+    @apply flex-row items-start justify-between mt-2 border-t-1 border-palette-oak-50/50 pt-2;
+  }
+
+  .summary-income-expenses-column {
+    @apply flex-1 items-center pr-4;
+  }
+
+  .summary-income-expenses-column-end {
+    @apply flex-1 items-center pl-4;
+  }
+
+  .summary-income-expenses-label {
+    @apply text-palette-oak-50/80 text-xs font-semibold;
+  }
+
+  .summary-income-expenses-amount-row {
+    @apply flex-row items-center gap-1.5;
+  }
+
+  .summary-income-amount {
+    @apply text-lg font-extrabold;
+    color: var(--palette-green-400);
+  }
+
+  .summary-expense-amount {
+    @apply text-lg font-extrabold;
+    color: var(--palette-red-400);
+  }
+
+  .summary-income-expenses-divider {
+    @apply h-[100%] w-[1px] bg-palette-oak-50;
   }
 
   /* Tab icon styles */
