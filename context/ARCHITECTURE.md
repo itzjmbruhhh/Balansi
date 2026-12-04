@@ -50,6 +50,7 @@
 │           │   └── (tabs)/         # Dashboard (index.tsx), Categories, Accounts, Settings, Add, and tab layout
 │           ├── components/
 │           │   ├── auth/           # Shared custom auth UI and validation
+│           │   ├── dashboard/      # Dashboard summary card
 │           │   ├── layout/         # Shared screen container
 │           │   └── navigation/     # Tab bar controls
 │           └── theme/              # Appearance hook
@@ -110,7 +111,7 @@ Steps 1–5 describe the target architecture, not the current runtime flow. The 
 ### Current component state and communication
 
 - Auth screens own their form values, flow steps, and validation/error display with local `useState`; Clerk hooks provide authentication operations through the root `ClerkProvider`. The root route guard reads Clerk auth state and redirects between the auth and tab groups.
-- Shared auth controls receive display values and event callbacks through props. The Dashboard's `SummaryMetric` similarly receives each amount and presentation choice from its parent. There is no current prop-drilling problem or cross-screen finance state to lift.
+- Shared auth controls receive display values and event callbacks through props. The Dashboard screen computes fixture-based summary values and passes them, plus its Accounts navigation callback, to `components/dashboard/SummaryCard.tsx`; that card passes individual metric values and presentation choices to its local `SummaryMetric`. There is no current prop-drilling problem or cross-screen finance state to lift.
 - `Settings` uses `useAppearance`, which keeps its selected mode in local React state and applies the change through React Native's app-wide `Appearance` API. It currently has one caller and does not persist the preference.
 - Dashboard amounts are computed by a pure utility from module-level mock data, not held in React state. There are no Supabase queries or mutations, server-state hooks, global state library, application event emitter, or refs in the current app.
 - These are small-app implementation choices, not a requirement to add a state library or provider. Component communication and future data-state conventions are in `RULES.md` section 5a.
