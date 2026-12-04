@@ -21,7 +21,7 @@
 
 Login, then Dashboard (actual, expected, and past expenses), then a screen per expense category, then manual expense input.
 
-**Implementation snapshot:** the Expo app currently implements the Clerk sign-in/sign-up flows, route guard, and a signed-in tab shell. The Dashboard tab route (`apps/mobile/src/app/(tabs)/index.tsx`), Categories, and Accounts are placeholders; there is no separate dashboard feature screen. Transaction entry, finance data, and reporting are not implemented. The primary flow above describes the intended product, not the current app behavior. See `ARCHITECTURE.md` for the implementation boundary.
+**Implementation snapshot:** the Expo app currently implements the Clerk sign-in/sign-up flows, route guard, and a signed-in tab shell. The Dashboard route renders a greeting, a fixed November 2026 label, and summary amounts computed from a hard-coded fixture in `apps/mobile/constants/mock.ts`; these are not live user data. Categories, Accounts, and Add remain placeholders. Transaction entry, finance data access, and reporting are not implemented. The primary flow above describes the intended product, not the current app behavior. See `ARCHITECTURE.md` for the implementation boundary.
 
 ## 3. Features
 

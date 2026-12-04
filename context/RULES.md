@@ -53,7 +53,7 @@
 **Components**
 - Functional components with one clear responsibility. Split when they grow large or complex.
 - Keep logic out of JSX. Extract a named helper instead of nesting logic inline.
-- Prefer composition or context over prop drilling, but do not overuse context.
+- Prefer explicit props and composition; use Context only for genuinely cross-cutting values needed deep in the tree. Do not replace modest prop chains with Context.
 
 **State**
 - Keep state minimal and local. Lift it only when necessary.
@@ -71,6 +71,17 @@
   - there is a measured performance problem.
 - Prefer plain functions for handlers. Do not wrap everything.
 - Avoid passing unstable objects or functions as props where it causes needless re-renders.
+
+## 5a. Component Communication and State `[REC]`
+
+- Pass render data down through typed props and user actions up through callback props. Keep UI state in its component; lift it only to the closest common owner when multiple components need the same state.
+- Keep derived values out of state. Compute them from the current inputs, as `getDashboardSummary` does for the dashboard fixture.
+- Use Context for deep, cross-cutting concerns, not as a default feature store. Clerk's existing provider is appropriate for session state; do not add another provider for state with one local owner.
+- Use refs only for imperative native operations such as focusing an input. Use props and state for normal rendering and communication.
+- Keep server state separate from client-owned UI state. When the planned data layer exists, screens should use TanStack Query hooks from `packages/data`; repositories own Supabase calls. Do not add a global client-state library to cache server data or before shared client state is demonstrated.
+- Extract a custom hook when stateful behavior is genuinely reused or has a clear lifecycle boundary. Keep one-off form and screen state local; keep reusable pure calculations in helpers or `packages/core` when that package exists.
+- Do not add an event emitter for ordinary screen communication. Consider one only for a genuinely decoupled plugin-like integration that cannot be expressed through props, Context, or a store.
+- Current example: `AuthField` receives `label`, `value`, and `onChangeText`; `AuthButton` receives `onPress`. Future finance screens should consume data hooks, derive display totals from integer minor units, and pass focused values and callbacks to presentational children. These future hooks are not implemented yet.
 
 ## 6. Data Fetching and Forms
 
