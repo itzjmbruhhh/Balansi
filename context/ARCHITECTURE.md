@@ -2,7 +2,7 @@
 
 > **Purpose:** describe how Balansi's apps, shared packages, and services fit together.
 > **Not here:** product behavior (`PRD.md`), code conventions (`RULES.md`), data invariants (`SCHEMA.md`), or stack rationale (`RECOMMENDED.md`).
-> **Status:** The Expo app has a working Clerk client-side authentication flow, an initial signed-in tab shell, a Dashboard summary populated from a local mock fixture, and an early Supabase client setup. Finance screens backed by user data and data access are not implemented. Planned components below are not implemented unless marked current.
+> **Status:** The Expo app has a working Clerk client-side authentication flow, an initial signed-in tab shell, and an early Supabase client setup. The Dashboard renders a static summary from a hard-coded mock fixture; it is not connected to user data. Finance data access and mutations are not implemented. Planned components below are not implemented unless marked current.
 > **Conflict order:** follow `RULES.md`. Record conflicts here rather than silently choosing a design.
 
 ---
@@ -14,7 +14,7 @@
 - `(auth)/SignIn.tsx` and `(auth)/SignUp.tsx` implement custom email/password screens. Sign-up requires a username and email verification; sign-in includes password reset and supported email, phone, TOTP, and backup-code verification steps. Shared NativeWind UI and validation live in `src/components/auth/AuthUI.tsx`.
 - The Settings tab exposes sign-out. The flow requires `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY`; the app renders a setup message when it is missing.
 - The signed-in tab bar is generated from `apps/mobile/constants/data.ts` and uses SVG icon components mapped in `apps/mobile/constants/icons.ts`. Filled and outlined SVGs are transformed by `react-native-svg-transformer`; their configured source colors are replaced with `currentColor` so the tab tint can follow the active theme. The destinations are Dashboard (`index`), Categories, Accounts, and Settings, with a center Add action slot that opens the Add transaction route.
-- The tab bar reads primary, muted, surface, and border colors through `useNativeVariable`. It is absolutely positioned over tab screens at the bottom edge, with a fixed 65pt height and 4pt bottom padding; it does not reserve space for the device bottom inset, so the bar can extend behind the iOS Home indicator. Its appearance and opacity remain system controlled. The Dashboard tab route (`src/app/(tabs)/index.tsx`) shows a time-based greeting, the fixed November 2026 month from `constants/mock.ts`, and a Total Owned card with account-balance, monthly-income, and monthly-expense figures derived from that fixture by `utils/dashboard.ts`. These are mock values, not the signed-in user's finance data; there is no data fetch or month selection. Categories, Accounts, and Add remain placeholders. Profile and finance data flows are not implemented.
+- The tab bar reads primary, muted, surface, and border colors through `useNativeVariable`. It is absolutely positioned over tab screens at the bottom edge, with a fixed 65pt height and 4pt bottom padding; it does not reserve space for the device bottom inset, so the bar can extend behind the iOS Home indicator. Its appearance and opacity remain system controlled. The Dashboard tab route (`src/app/(tabs)/index.tsx`) renders a time-based greeting, a fixed November 2026 label, a Total Owned card, and monthly income and expense amounts. Those figures are synchronously derived from the hard-coded `constants/mock.ts` fixture by `utils/dashboard.ts`; they are not fetched, scoped to the signed-in Clerk user, or labeled as sample data. The Accounts arrow navigates to the Accounts placeholder. Categories, Accounts, and Add otherwise remain placeholders. Profile and live finance flows are not implemented.
 - The raised Add tab control and its Reanimated press feedback live in `apps/mobile/src/components/navigation/AddTabBarButton.tsx`; `(tabs)/_layout.tsx` declares route order and delegates the control rendering to this component.
 - `apps/mobile/utils/date.ts` provides Day.js-based display formatting through `formatDate`. It supports `numeric` (`MM/DD/YYYY`), `text` (`MMMM D, YYYY`), and `monthYear` (`MMMM YYYY`) formats, and defaults to the current date when no date is passed. The Dashboard formats the fixed `selected_month` value from `constants/mock.ts` for its month label.
 - `apps/mobile/utils/supabase.ts` creates a Supabase client from `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_KEY`, with AsyncStorage configured for Supabase Auth session persistence. It does not forward Clerk session tokens, and there are no repositories, queries, or finance data mutations.
@@ -51,6 +51,7 @@
 │           │   └── (tabs)/         # Dashboard (index.tsx), Categories, Accounts, Settings, Add, and tab layout
 │           ├── components/
 │           │   ├── auth/           # Shared custom auth UI and validation
+│           │   ├── dashboard/      # Dashboard header and summary card
 │           │   ├── layout/         # Shared screen container
 │           │   └── navigation/     # Tab bar controls
 │           └── theme/              # Appearance hook
@@ -107,6 +108,14 @@ The diagram describes the intended boundaries from `RULES.md`, `SCHEMA.md`, and 
 5. Shared input validation and business rules live in `packages/core`; server responses and form input are validated at the appropriate boundary.
 
 Steps 1–5 describe the target architecture, not the current runtime flow. The current client has no Clerk `accessToken` callback, and the app does not obtain or forward Clerk session tokens. Add and verify that wiring before treating Supabase requests as Clerk-authenticated; follow current Clerk and Supabase integration documentation.
+
+### Current component state and communication
+
+- Auth screens own their form values, flow steps, and validation/error display with local `useState`; Clerk hooks provide authentication operations through the root `ClerkProvider`. The root route guard reads Clerk auth state and redirects between the auth and tab groups.
+- Shared auth controls receive display values and event callbacks through props. The Dashboard screen passes its greeting text, greeting icon, and selected month to `components/dashboard/DashboardHeader.tsx`. It computes fixture-based summary values and passes them, plus its Accounts navigation callback, to `components/dashboard/SummaryCard.tsx`; that card passes individual metric values and presentation choices to its local `SummaryMetric`. There is no current prop-drilling problem or cross-screen finance state to lift.
+- `Settings` uses `useAppearance`, which keeps its selected mode in local React state and applies the change through React Native's app-wide `Appearance` API. It currently has one caller and does not persist the preference.
+- Dashboard amounts are computed by a pure utility from module-level mock data, not held in React state. There are no Supabase queries or mutations, server-state hooks, global state library, application event emitter, or refs in the current app.
+- These are small-app implementation choices, not a requirement to add a state library or provider. Component communication and future data-state conventions are in `RULES.md` section 5a.
 
 ## 4. Identity and Data Security
 

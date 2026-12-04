@@ -2,7 +2,7 @@
 
 > **Purpose:** explain how the generated design documents in `DESIGNS/` relate to the product direction, what changed during adaptation, and which decisions remain open.
 > **Authority:** `PRD.md` and `RULES.md` define product behavior and implementation constraints. The documents in `DESIGNS/` are working design specifications, not replacements for them. Once implemented, `apps/mobile/global.css` is authoritative for token values.
-> **Implementation status:** the auth screens and initial tab shell exist. The Dashboard tab is `apps/mobile/src/app/(tabs)/index.tsx`; it renders a time-based greeting and a Total Owned summary card with account balance and November 2026 income/expense figures from a local mock fixture. These are not signed-in user data or persisted finance features. Categories, Accounts, and Add remain placeholders; analytics, transaction entry, and the account form in the specifications are not implemented. Treat those specifications as design direction, not current behavior.
+> **Implementation status:** the auth screens and initial tab shell exist. The Dashboard tab is `apps/mobile/src/app/(tabs)/index.tsx`; it renders a time-based greeting, fixed November 2026 label, and a summary card whose displayed amounts are calculated from the hard-coded fixture in `apps/mobile/constants/mock.ts`. These are not live user data. Categories, Accounts, and Add remain placeholders, and there is no live finance data access or transaction flow. Treat the proposed analytics and finance specifications as design direction, not current behavior.
 
 ## Document map
 
