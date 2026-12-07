@@ -6,6 +6,8 @@ import { getDashboardSummary } from "@/utils/dashboard";
 import { icons } from "@/constants/icons";
 import { mockDashboardData } from "@/constants/mock";
 import { useRouter } from "expo-router";
+import ExploreList from "@/src/components/dashboard/ExploreList";
+import MyAccounts from "@/src/components/dashboard/MyAccounts";
 
 const selectedMonth = new Date(`${mockDashboardData.selected_month}T00:00:00`);
 const { totalOwnedMinor, monthlyIncomeMinor, monthlyExpensesMinor } =
@@ -30,6 +32,8 @@ export default function Index() {
     <ScreenContainer className="bg-background">
       <DashboardHeader {...headerProps} />
       <SummaryCard {...summaryCardProps} />
+      <ExploreList />
+      <MyAccounts />
     </ScreenContainer>
   );
 }

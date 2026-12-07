@@ -174,6 +174,7 @@
   /* Typography tokens */
   --font-hero: var(--typography-font-family);
   --text-hero-size: var(--typography-hero-font-size);
+  --text-title-size: var(--typography-title-font-size);
   --text-subtitle-size: var(--typography-delta-font-size);
   --font-nunito: var(--typography-font-family);
 }
@@ -269,6 +270,21 @@
   .summary-income-expenses-divider {
     @apply h-[100%] w-[1px] bg-palette-oak-50;
   }
+
+  /* Shared Styles */
+  .dashboard-section-container {
+    @apply flex-row mt-4 border-1 border-red-500;
+  }
+
+  .dashboard-section-header {
+    @apply text-foreground text-title-size font-[800] mb-2;
+  }
+
+  /* Explore List Styles */
+
+
+  /* My Accounts Styles */
+
 
   /* Tab icon styles */
   .tab-icon-wrap {
