@@ -1,0 +1,22 @@
+@layer components {
+  /* Tab icon styles */
+  .tab-icon-wrap {
+    @apply size-8 items-center justify-center;
+  }
+
+  .tab-add-button {
+    @apply size-[4.375rem] items-center justify-center rounded-full border-[0.1875rem] border-surface bg-tab-add;
+  }
+
+  .tab-add-touch-target {
+    @apply size-[4.375rem] items-center justify-center rounded-full;
+  }
+
+  .tab-add-hitbox-position {
+    @apply absolute -top-8 right-0 left-0 items-center;
+  }
+
+  .tab-add-icon {
+    @apply text-tab-add-icon text-[3rem] leading-[2.5rem] font-medium;
+  }
+}

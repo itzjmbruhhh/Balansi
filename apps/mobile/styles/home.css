@@ -1,0 +1,107 @@
+@layer components {
+  /* Home Header Styles */
+  .home-header {
+    @apply flex-col justify-between mb-2.5;
+  }
+
+  .home-greeting-container {
+    @apply flex-row items-center justify-between mb-1;
+  }
+
+  .home-header-title {
+    @apply text-hero-size text-foreground font-[900];
+  }
+
+  .home-header-greeting {
+    @apply text-subtitle-size text-foreground font-[500];
+  }
+
+  /* Summary Card Styles */
+  .home-summary-card {
+    @apply relative overflow-hidden border-1 border-surface bg-palette-oak-300 rounded-2xl p-4;
+    background-image: linear-gradient(
+      145deg,
+      var(--palette-oak-bright) 0%,
+      var(--palette-oak-300) 35%,
+      var(--palette-oak-500) 55%,
+      var(--palette-oak-600) 100%,
+    );
+  }
+
+  .home-summary-card-title {
+    @apply text-subtitle-size font-nunito font-[500] tracking-wide text-palette-oak-50;
+  }
+
+  .home-summary-card-action {
+    @apply absolute right-0 top-[-0.5rem] z-10 size-11 items-center justify-center active:opacity-70;
+  }
+
+  .home-summary-card-value {
+    @apply text-hero-size font-nunito font-[900] tracking-wider text-palette-oak-50;
+  }
+
+  .home-summary-card-orb {
+    @apply absolute size-[10rem] rounded-full;
+    right: -4rem;
+    bottom: -4.5rem;
+    background-color: var(--palette-oak-bright);
+    opacity: 0.25;
+  }
+
+  .home-summary-card-orb-2 {
+    @apply absolute size-[4rem] rounded-full;
+    left: 3.5rem;
+    top: 3rem;
+    background-color: var(--palette-lilac-500);
+    opacity: 0.35;
+  }
+
+  .summary-income-expenses-container {
+    @apply flex-row items-start justify-between mt-2 border-t-1 border-palette-oak-50/50 pt-2;
+  }
+
+  .summary-income-expenses-column {
+    @apply flex-1 items-center pr-4;
+  }
+
+  .summary-income-expenses-column-end {
+    @apply flex-1 items-center pl-4;
+  }
+
+  .summary-income-expenses-label {
+    @apply text-palette-oak-50/80 text-xs font-semibold;
+  }
+
+  .summary-income-expenses-amount-row {
+    @apply flex-row items-center gap-1.5;
+  }
+
+  .summary-income-amount {
+    @apply text-lg font-extrabold;
+    color: var(--palette-green-400);
+  }
+
+  .summary-expense-amount {
+    @apply text-lg font-extrabold;
+    color: var(--palette-red-400);
+  }
+
+  .summary-income-expenses-divider {
+    @apply h-[100%] w-[1px] bg-palette-oak-50;
+  }
+
+  /* Shared Styles */
+  .dashboard-section-container {
+    @apply flex-col mt-4;
+  }
+
+  .dashboard-section-header {
+    @apply text-foreground text-title-size font-[800] mb-2;
+  }
+
+  /* Explore List Styles */
+
+
+  /* My Accounts Styles */
+
+}
