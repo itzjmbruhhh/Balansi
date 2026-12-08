@@ -57,6 +57,8 @@ Add is a circular primary action raised at the center of the tab bar. It stays v
 
 **Current implementation.** The Dashboard tab renders a time-based greeting, Dashboard title, a calendar-marked month label fixed to November 2026, and a Total Owned summary card with monthly income and expense amounts. The label uses `formatDate` from `apps/mobile/utils/date.ts`; it is not a functional month selector. Amounts are synchronously calculated from the hard-coded `apps/mobile/constants/mock.ts` fixture by `apps/mobile/utils/dashboard.ts`, are not scoped to the signed-in user, and are not live finance data. The card's top-right arrow opens the Accounts tab. The comparison row shows income in green with an upward arrow and expenses in red with a downward arrow.
 
+The Dashboard also renders four Explore cards in a wrapping two-column grid: Insights, Subscriptions, Goals, and Ask AI. Titles and transformed SVG icons come from `apps/mobile/constants/data.ts`. The cards show Oak 500 icons in light mode and Oak 200 icons in dark mode. They are Pressables with pressed surface feedback, but have no actions wired; the cards do not represent implemented destinations or features.
+
 **Two scopes.** "Now" figures do not change with the month, because balances have no history. "This month" figures follow the month control. `[stated]`
 
 **Regions, top to bottom.**
