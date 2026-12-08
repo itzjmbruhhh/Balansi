@@ -177,6 +177,12 @@ Shared by the dashboard and the Tier B lists. Copy is specific to the missing da
 | Empty | One sentence and a primary button that opens the sheet. Dashboard: "Nothing tracked yet. Add your first expense or income." with "Add transaction" |
 | Error | What failed, plus a text button labeled "Try again". Dashboard: "Couldn't load your figures." |
 
-## 18. Explicitly not components yet
+## 18. Explore card (current dashboard component)
+
+The Dashboard Explore section renders four cards from `apps/mobile/constants/data.ts` in a wrapping two-column grid. Each card uses a surface fill, 49% width, 12pt padding, 16pt radius, and a horizontal icon-and-title row. The 22pt SVG icon uses Oak 500 in light mode and Oak 200 in dark mode; SVG paths use `currentColor`. The title uses the existing bold foreground text style.
+
+Pressed feedback darkens the card with a black overlay at 5% in light mode and 20% in dark mode. Each Pressable has a button role and title-based accessible name, but no action is wired yet. These cards are display placeholders, not implemented feature destinations.
+
+## 19. Explicitly not components yet
 
 App icon, logo, yearly chart, search field, toast, edit and delete controls. Add them when those screens are in scope.

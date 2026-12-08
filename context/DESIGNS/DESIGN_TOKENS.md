@@ -20,6 +20,7 @@ Names are roles. Reference hue names sit in the Notes column so the values stay 
 | `brand-pressed` | `#47206A` | `#47206A` | Pressed secondary button |
 | `oak-bright` | `#7B43A8` | `#7B43A8` | Top-left color stop on the Dashboard Total Owned card only |
 | `brand-soft` | `#C8AEDF` | `#C8AEDF` | Dark-mode outline border and text |
+| `explore-icon` | `#5A2B82` | `#C8AEDF` | Dashboard Explore SVG icon tint, matching Oak 500 in light mode and Oak 200 in dark mode |
 | `brand-wash` | `#F1ECF7` | `#2A1E3A` | Pressed outline fill |
 | `outline-brand` | `#5A2B82` | `#C8AEDF` | Outline button border and label |
 | `on-brand` | `#FFFFFF` | `#FFFFFF` | Text on `brand` |

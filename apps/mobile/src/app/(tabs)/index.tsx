@@ -8,19 +8,20 @@ import { mockDashboardData } from "@/constants/mock";
 import { useRouter } from "expo-router";
 import ExploreList from "@/src/components/dashboard/ExploreList";
 import MyAccounts from "@/src/components/dashboard/MyAccounts";
-
-const selectedMonth = new Date(`${mockDashboardData.selected_month}T00:00:00`);
-const { totalOwnedMinor, monthlyIncomeMinor, monthlyExpensesMinor } =
-  getDashboardSummary(
-    mockDashboardData.accounts,
-    mockDashboardData.actual_transactions,
-    mockDashboardData.selected_month,
-  );
+import { formatDate } from "@/utils/date";
 
 export default function Index() {
   const router = useRouter();
-  const { text: greeting, icon: greetingIcon } = getTimeGreeting();
-  const headerProps = { greeting, greetingIcon, selectedMonth };
+  const currentDate = new Date();
+  const selectedMonthKey = formatDate("monthKey", currentDate);
+  const { totalOwnedMinor, monthlyIncomeMinor, monthlyExpensesMinor } =
+    getDashboardSummary(
+      mockDashboardData.accounts,
+      mockDashboardData.actual_transactions,
+      selectedMonthKey,
+    );
+  const { text: greeting, icon: greetingIcon } = getTimeGreeting(currentDate);
+  const headerProps = { greeting, greetingIcon, selectedMonth: currentDate };
   const summaryCardProps = {
     totalOwnedMinor,
     monthlyIncomeMinor,
