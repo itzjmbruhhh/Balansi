@@ -37,6 +37,7 @@
 │       ├── app.json                # Expo app configuration
 │       ├── package.json            # Mobile dependencies and scripts
 │       ├── global.css               # Tailwind / NativeWind entry point
+│       ├── styles/                  # Screen component styles imported by global.css
 │       ├── constants/               # Tab destinations, SVG icon registry, and dashboard mock fixture
 │       ├── assets/icons/            # Filled and outlined tab SVGs
 │       ├── utils/
