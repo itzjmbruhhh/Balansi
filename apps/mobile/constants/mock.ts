@@ -1,5 +1,4 @@
 export const mockDashboardData = {
-  selected_month: "2026-11-01",
   accounts: [
     {
       id: "a6a50cf7-079f-4df0-8b04-cf57690c59e1",
