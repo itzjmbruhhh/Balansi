@@ -145,6 +145,8 @@
     --color-muted-foreground: var(--palette-neutral-300);
 
     --color-border: var(--palette-neutral-500);
+
+    --text-foreground-color: var(--color-palette-oak-50);
   }
 }
 
@@ -179,4 +181,6 @@
   --text-title-size: var(--typography-title-font-size);
   --text-subtitle-size: var(--typography-delta-font-size);
   --font-nunito: var(--typography-font-family);
+
+  --text-foreground-color: var(--palette-neutral-900);
 }
