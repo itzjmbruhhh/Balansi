@@ -2,7 +2,7 @@
 
 > **Purpose:** explain how the generated design documents in `DESIGNS/` relate to the product direction, what changed during adaptation, and which decisions remain open.
 > **Authority:** `PRD.md` and `RULES.md` define product behavior and implementation constraints. The documents in `DESIGNS/` are working design specifications, not replacements for them. Once implemented, `apps/mobile/global.css` is authoritative for token values.
-> **Implementation status:** the auth screens and initial tab shell exist. The Dashboard tab is `apps/mobile/src/app/(tabs)/index.tsx`; it renders a time-based greeting, current-month label, and a summary card whose displayed amounts are calculated from the hard-coded fixture in `apps/mobile/constants/mock.ts` and filtered to the current month. Fixture transaction dates remain unchanged, and the figures are not live user data. The Dashboard also renders static Explore cards for Insights, Subscriptions, Goals, and Ask AI; their destinations are not implemented. Categories, Accounts, and Add remain placeholders, and there is no live finance data access or transaction flow. Treat the proposed analytics and finance specifications as design direction, not current behavior.
+> **Implementation status:** the auth screens and initial tab shell exist. The Dashboard tab is `apps/mobile/src/app/(tabs)/index.tsx`; it renders a time-based greeting, current-month label, and a summary card whose displayed amounts are calculated from the hard-coded fixture in `apps/mobile/constants/mock.ts` and filtered to the current month. Fixture transaction dates remain unchanged, and the figures are not live user data. The Dashboard also renders static Explore cards for Insights, Subscriptions, Goals, and Ask AI, with no destinations wired, plus a My Accounts section that currently contains only its heading. Categories, Accounts, and Add remain placeholders, and there is no live finance data access or transaction flow. Treat the proposed analytics and finance specifications as design direction, not current behavior.
 
 ## Document map
 
@@ -74,7 +74,7 @@ Respect `[stated]`, `[proposed]`, and `TODO` labels. Product requirements and im
 - Whether saving a transaction affects account balances (the schema draft says no).
 - How zero or negative account balances are shown.
 - Whether transaction edits and deletes enter scope after this pass.
-- A real logo, app icon, and wordmark treatment.
+- A real logo and wordmark treatment. The configured app icon is still Expo starter artwork, not a designed Balansi asset.
 - Haptics, font loading, and chart implementation dependencies.
 - Whether the proposed light-mode text contrast tokens are accepted after a real contrast check.
 
