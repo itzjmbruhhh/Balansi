@@ -50,9 +50,9 @@ Light and dark both exist, and the app follows the system theme. `[stated]` Dark
 
 Tier A: sign-in and sign-up, the dashboard (including the analytics figures), and the add-transaction sheet. Tier B at low fidelity: Categories, Category detail, Accounts, Profile, and the account form sheet. Yearly view, debts, AI, and edit and delete are out of scope.
 
-**Implementation status:** sign-in and sign-up are implemented. The signed-in app has a tab shell; its Dashboard route is `apps/mobile/src/app/(tabs)/index.tsx`, which renders a greeting, current-month label, and a summary computed from hard-coded mock data filtered to the current month, not live user data. Fixture transaction dates remain unchanged. Categories, Accounts, and Add remain placeholders; analytics beyond the displayed summary, transaction entry, and the account form are design-only. Profile is a proposed destination; Settings is the current route for theme controls and sign-out.
+**Implementation status:** sign-in and sign-up are implemented. The signed-in app has a tab shell; its Dashboard route is `apps/mobile/src/app/(tabs)/index.tsx`, which renders a greeting, current-month label, a summary computed from hard-coded mock data filtered to the current month, four non-functional Explore cards, and a My Accounts section that currently contains only its heading. Summary amounts are not live user data, and fixture transaction dates remain unchanged. Categories, Accounts, and Add remain placeholders; analytics beyond the displayed summary, transaction entry, and the account form are design-only. Profile is a proposed destination; Settings is the current route for theme controls and sign-out.
 
-The wordmark is the word "Balansi" in Nunito Sans. A logo and app icon are not designed yet. Do not invent a symbol. `[stated]`
+The wordmark is the word "Balansi" in Nunito Sans. No Balansi logo or app icon has been designed; the configured app icon is still the Expo starter artwork. Do not treat it as approved brand art or invent a symbol. `[stated]`
 
 ## 7. Open before drawing
 
