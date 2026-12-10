@@ -195,7 +195,7 @@ Free tiers only (section 3, rule 8). Check each service's current limits before 
 
 - Naming conventions (files, hooks, repositories)
 - ESLint and Prettier rule set
-- Root `AGENTS.md` and `CLAUDE.md` index files for Codex and Claude Code, and how they share one set of instructions
+- How `AGENTS.md` and `CLAUDE.md` should share common project guidance while retaining tool-specific instructions
 - How default categories are seeded with Clerk (7b)
 - Clerk Billing vs app-store in-app purchases (7b)
 - PostHog region and privacy policy (7b)
