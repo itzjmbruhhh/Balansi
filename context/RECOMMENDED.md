@@ -336,7 +336,7 @@ Current repository: `apps/mobile` is the only app; it contains the initial Clerk
 2. Before implementing finance data features, add Supabase migrations and verify Clerk token forwarding and RLS.
 3. Implement and test the schema and user-isolation invariants in `SCHEMA.md`.
 4. Add shared `core`/`data` packages when needed for domain logic and data access; keep screens out of direct Supabase queries.
-5. Build the account, category, transaction, and monthly-summary features in the mobile app.
+5. Build the account, category, transaction, and monthly/yearly reporting features in the mobile app. Selected actual transactions must update account balances atomically and reversibly.
 6. Add tests for money calculations, repository behavior, and relevant mobile flows; keep GitHub Actions checks passing.
 
 ### Add later, as the app grows

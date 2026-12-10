@@ -40,6 +40,8 @@
 6. When database schema work begins, changes go through migration files in `supabase/migrations/`, never manual dashboard edits.
 7. Secret keys and privileged third-party API keys stay server-side (Edge Functions or backend), never in the apps. Client-safe publishable/anon keys may use documented `EXPO_PUBLIC_` variables; never treat them as secrets or expose secret keys in the app.
 8. Free tiers only for now. Do not add paid services without asking.
+9. Actual transaction writes that affect a selected account balance, and their edit/archive/restore reversals, must be atomic and idempotent at the database boundary. Expected rows and unassigned actual rows do not affect account balances.
+10. Deleting a Clerk identity must trigger secure, retry-safe deletion of that user's database rows; no finance data may remain after the account deletion workflow completes.
 
 ## 4. TypeScript
 
@@ -146,7 +148,8 @@ Free tiers only (section 3, rule 8). Check each service's current limits before 
 - Google and Apple sign-in are not implemented. Native OAuth and native Clerk components require their documented development-build configuration; confirm current Clerk docs before adding them.
 - Supabase is not yet wired to Clerk session tokens. Do not rely on the current Supabase client for Clerk-authenticated requests until its token callback and third-party auth/RLS setup are implemented and verified.
 - Billing is not in the MVP. Before adopting Clerk Billing, check its cost (0.7% per transaction plus Stripe fees), that its `PricingTable` is web-only in Expo, and whether Apple and Google require their own in-app purchase systems for digital subscriptions. `[TODO]`
-- Default categories are seeded on the user's first app entry through an idempotent, race-safe Postgres function called by the app's repository (`SCHEMA.md` section 5). Clerk users do not have rows in Supabase's `auth.users`.
+- If generalized starter categories are approved, seed them on first app entry through an idempotent, race-safe Postgres function called by the app's repository (`SCHEMA.md` section 5). Clerk users do not have rows in Supabase's `auth.users`.
+- Clerk account deletion must include secure, retry-safe cleanup of all user-owned Supabase rows before the deletion workflow is considered complete.
 
 **CodeRabbit (code review)**
 - Use CodeRabbit for pull request reviews. Its comments are suggestions; `RULES.md` and `pnpm check` stay authoritative.
