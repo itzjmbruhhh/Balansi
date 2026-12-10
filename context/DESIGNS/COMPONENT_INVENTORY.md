@@ -57,7 +57,7 @@ Selected segment: `action` fill, `on-action` label. Unselected: `surface` fill, 
 
 Sits in the "This month" section header on the dashboard, and is the month field on the sheet. Shows the month and year with step buttons backward and forward. Current month is the default. It scopes only the month figures: left over, the summary card, and the category list. It does not change total owned or the donut. `[stated]`
 
-Minimum hit area 44pt. Label `type-meta`. No separate screen. A month picker sheet is deferred with F-014.
+Minimum hit area 44pt. Label `type-meta`. No separate screen. A month picker sheet is deferred; yearly reporting is an MVP requirement but its controls still need a design.
 
 ## 6. Hero total
 
@@ -120,7 +120,7 @@ Used on Category detail. Same height and inset as the category row.
 
 Income amount: `positive-text` with a leading "+". Expense amount: `text-primary`, no minus sign. Subtitle: month, plus the account name when one is set. An "Expected" tag in `type-meta` when the row is expected. `[proposed]`
 
-Not pressable (edit and delete are out of this pass). `[stated]`
+Current low-fidelity row is not pressable. Transaction removal must be reversible (archive/restore) in the MVP; row actions and confirmation states still need design. `[stated]`
 
 ## 13. Bottom sheet and in-sheet pane
 
@@ -164,8 +164,8 @@ Add action: 70pt circular primary button raised at the center of the tab bar wit
 | M2 | In-sheet pane | Category and subcategory picker | Tier A |
 | M3 | Bottom sheet, short | Add or edit account | Tier B |
 | M4 | System alert | "Discard this entry?" when closing a filled sheet | Approved |
-| M5 | Centered dialog | Delete confirmation | Reserved, edit and delete are out of this pass |
-| M6 | Month picker sheet | Jump to a month or year | Deferred with F-014 |
+| M5 | Centered dialog | Archive confirmation | Candidate pattern for reversible transaction removal; confirm copy and restore affordance in the transaction flow |
+| M6 | Month picker sheet | Jump to a month or year | Deferred; design when the yearly report controls are specified |
 
 ## 17. Empty, loading, error
 
@@ -185,4 +185,4 @@ Pressed feedback darkens the card with a black overlay at 5% in light mode and 2
 
 ## 19. Explicitly not components yet
 
-App icon, logo, yearly chart, search field, toast, edit and delete controls. Add them when those screens are in scope.
+App icon, logo, yearly report visualization, search field, toast, and archive/restore controls. Add them when those screens are specified; yearly reporting and reversible transaction removal are already in MVP scope.

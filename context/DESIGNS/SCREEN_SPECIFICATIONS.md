@@ -3,7 +3,7 @@
 > **Scope:** sign-in and sign-up, dashboard, the analytics figures on that dashboard, the add-transaction sheet (Tier A, fully specified), and the Categories, Category detail, Accounts, and Profile screens (Tier B, low fidelity). Sign-in/sign-up are implemented. The Dashboard shows a fixture-based summary but has no live finance data; Categories, Accounts, and Add remain placeholders. Apart from auth, current navigation, and explicitly noted implementation details, these specs are product direction.
 > **Tokens:** `DESIGN_TOKENS.md`. **Parts:** `COMPONENT_INVENTORY.md`. **Direction:** `DESIGN_BRIEF.md`.
 > **Tags:** `[stated]` from `PRD.md` or approved by the owner in Phase 3. `[proposed]` my draft, not yet approved.
-> **Out of scope:** yearly view, debts, AI, edit and delete.
+> **Out of scope:** debts, AI, recurring transactions, transfers, and currency conversion. Yearly reports and reversible transaction removal are in MVP scope; their detailed screen designs remain to be specified.
 
 Analytics is not a separate route. F-007 lives on the dashboard.
 
@@ -77,7 +77,7 @@ The Dashboard also renders four Explore cards in a wrapping two-column grid: Ins
 
 Past expenses are actual rows from earlier months. They appear when the month control moves backward. There is no separate "Past" tab.
 
-**Sample content.** Pesos, two decimals. Category names stay the PRD 3.1 draft. The Figma frames label every number "Sample data".
+**Sample content.** Pesos, two decimals. Category examples are provisional until the starter main-category list is approved. The Figma frames label every number "Sample data".
 
 **States.**
 - **Loading.** Title and month control stay. No fake amounts. A quiet loading line sits where the hero will be.
@@ -93,7 +93,7 @@ These are the dashboard regions in section 3, not another page.
 
 | Figure | Question | Rule | Scope |
 |---|---|---|---|
-| Total owned | How much do I hold? | Sum of hand-entered account balances | Now |
+| Total owned | How much do I hold? | Sum of current account balances after manual edits and selected actual transaction effects | Now |
 | By purpose | What is each peso set aside for? | Donut of those balances, positive balances only | Now |
 | Left over | Am I ahead this month? | Actual income minus actual expenses | Month |
 | Actual vs expected | Am I on plan? | Month summary card | Month |
@@ -101,9 +101,9 @@ These are the dashboard regions in section 3, not another page.
 
 Rules for every figure: totals are computed, never stored. Amounts are integer centavos. No chart is drawn with no data. Donut slices keep 3:1 contrast against neighbors and are always named in the legend. Reduce-motion draws final states.
 
-Not included: line charts, bar charts, yearly charts, projections, and trends.
+Not included in the current screen spec: chart choices for yearly reports, projections, and trends. Yearly reports are in the MVP and need a screen/state specification.
 
-Transactions group by calendar month. `[stated]` The yearly view (F-014) is TBD and has no frame.
+Transactions group by calendar month and year. `[stated]` Yearly reporting is in the MVP (F-014); its controls and layout still need a design specification.
 
 ## 5. Add transaction sheet (F-004, F-008, F-012)
 
@@ -120,7 +120,7 @@ Stated minimum:
 - Category. A subcategory's type matches its parent when one is used.
 - Date. Reports use the month. The day defaults to today. `[stated]`
 
-Proposed additions: subcategory, a month control instead of a calendar, an optional account, and an optional note. No repeat control. Recurring entries are out of the MVP. `[stated]`
+Proposed additions: subcategory, a month control instead of a calendar, an optional account, and an optional note. An actual expense requires a payment method. Selecting an account on an actual transaction changes that account balance; the balance behavior for a not-paid expense remains unresolved. No repeat control. Recurring entries are out of the MVP. `[stated]`
 
 **Layout inside the sheet.**
 - Amount entry first, centered, peso prefix at about 70% of the amount size, green caret, no input box, system number pad.
@@ -143,15 +143,17 @@ These are blueprints for future destinations; the current signed-in routes still
 
 - **Categories.** Title and month control. One category row per category with the month's actual and expected totals and the share bar. Tap opens Category detail. The Add pill is visible.
 - **Category detail.** Header with the category name, the month total, and the month control. Below it, the transaction rows for that month, newest first, with a paginated list. Rows are not pressable. The Add pill is visible. Empty: "No [category] transactions this month."
-- **Accounts.** Account rows (name, purpose, balance) and a total. An "Add account" primary button opens the account form sheet. Balances are entered by hand. Empty: "No accounts yet. Add one to see what you hold."
+- **Accounts.** Account rows (name, purpose, balance) and a total. An "Add account" primary button opens the account form sheet. Balances can be entered/edited by hand and change when an actual transaction selects that account. Empty: "No accounts yet. Add one to see what you hold."
 - **Account form sheet.** Name, kind (bank or wallet), purpose, balance. Primary button "Save account".
 - **Profile.** The planned profile destination shows the signed-in email and sign-out action; Settings currently owns sign-out.
 
 ## 7. Still open
 
 - Whether expected income appears on the dashboard besides left over's exclusion of expected rows.
-- Edit and delete (out of this pass). No control for them until the PRD answers that TODO.
-- Whether saving a transaction changes an account balance. The schema draft says no. The dashboard must not show a balance that moved unless that decision changes.
+- Reversible transaction removal (archive and restore behavior) is an MVP requirement, but its controls and confirmation states are not designed yet.
+- Whether a not-paid actual expense with an account selected changes the account balance immediately or only when marked paid.
+- Yearly report controls, layout, and empty/loading/error states.
+- The finalized starter main-category list and category creation/editing controls.
 - Balances at zero or below, for example a credit card. The donut excludes them. Confirm this is acceptable.
 - Font loading and chart implementation dependencies.
 - Haptics.

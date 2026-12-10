@@ -28,9 +28,9 @@ Login, then Dashboard (actual, expected, and past expenses), then a screen per e
 | ID | Feature | Status | Notes |
 |---|---|---|---|
 | F-001 | Sign in and account creation | MVP | Implemented in the mobile app: custom email/password flow via Clerk; username required at sign-up, email verification, password reset, protected signed-in routes, sign-out, and supported email/phone/TOTP/backup-code verification (`RULES.md` 7b) |
-| F-002 | Accounts (bank accounts and wallets) | MVP | Name, balance, and purpose label; balance entered by hand |
-| F-003 | Main and sub categories | MVP | Two separate lists, for income and for expenses; defaults copied to each user at signup; editable |
-| F-004 | Add actual expense (manual) | MVP | Money already spent; add and remove |
+| F-002 | Accounts (bank accounts and wallets) | MVP | Name, balance, and purpose label; actual transactions may update a selected account balance |
+| F-003 | Main and sub categories | MVP | Separate income and expense lists; starter main categories are being considered, with customizable subcategories |
+| F-004 | Add actual expense (manual) | MVP | Money already spent; requires a payment method; may select an account whose balance is updated |
 | F-005 | Category screen | MVP | Expenses per main category and sub category |
 | F-006 | Dashboard | MVP | Actual, expected, and past |
 | F-007 | Analytics | MVP | Monthly total by category; actual vs expected; left over (actual income minus actual expenses) |
@@ -40,10 +40,10 @@ Login, then Dashboard (actual, expected, and past expenses), then a screen per e
 | F-011 | Allocation buckets | MVP | A purpose label on each account (see 3.2) |
 | F-012 | Add actual income (manual) | MVP | Money already received; add and remove |
 | F-013 | Monthly grouping | MVP | Entries grouped by month |
-| F-014 | Yearly grouping | TBD | Long-term view by year; MVP or later |
+| F-014 | Yearly grouping | MVP | Yearly reports are important and in the MVP |
 | F-015 | Payment methods | MVP | Cash, GCash, Bank Branch and similar; chosen on each actual expense `[stated]` |
-| F-016 | Custom tags | MVP | Labels such as paid, not paid, debt on actual entries `[stated]` |
-| F-017 | Link an actual entry to the expected one it fulfilled | TBD | Optional, per item tracking `[proposed]` |
+| F-016 | Custom tags | MVP | User-defined tags apply to actual entries; paid/not paid are statuses, not tags `[stated]` |
+| F-017 | Link actual entries to expected entries | MVP | Link actual entries to expected entries for comparison `[stated]`; whether one expected entry may link to several actual entries remains to be confirmed |
 | F-020 | AI forecasting | LATER | `[stated]` |
 | F-021 | AI trend analysis | LATER | `[stated]` |
 | F-022 | Computer vision for grocery prices | LATER | `[stated]` |
@@ -53,22 +53,11 @@ Login, then Dashboard (actual, expected, and past expenses), then a screen per e
 
 "And probably more" on the AI side is noted but not specified. `[stated]`
 
-### 3.1 Default categories `[proposed]`
+### 3.1 Starter category direction `[proposed]`
 
-A draft to edit. Each row is a main category with example sub categories. Savings, emergency fund, and investments are not expense categories; they are account purposes (F-011).
+The owner's Excel tracker uses user-created categories. For app onboarding, generalized starter main categories may help users get started, while subcategories should remain more customizable. The exact starter list, whether users can create/edit main categories, and whether to offer an "Other" option are unresolved. Savings, emergency fund, and investments are account purposes (F-011), not automatically expense categories.
 
-| Main category (expense) | Example sub categories |
-|---|---|
-| Housing | Rent or mortgage, utilities, internet |
-| Food | Groceries, dining out |
-| Transport | Fuel, commute, maintenance |
-| Health | Medical, medicine, insurance |
-| Education | Tuition, books, courses |
-| Personal and guilt-free | Entertainment, shopping, hobbies, subscriptions |
-| Debt payments | Loans, credit cards |
-| Other | Uncategorized |
-
-Income main categories `[proposed]`: Salary, Side income, Other income. Each can have several sub categories of the user's own (for example one per employer or client), and the same sub category can be used again and again. `[stated]`
+Possible examples mentioned by the owner include House Bills, Salary, Investments, Misc, and Other. These are examples only, not an approved seed list or final income/expense classification. A subcategory may be user-defined, such as an employer beneath Salary.
 
 ### 3.2 Feature details
 
@@ -78,7 +67,7 @@ Criteria come from what you stated; `[proposed]` items are my drafts.
 - Each account is a bank account or a wallet, with a name, a balance, and a purpose. `[stated]`
 - Purpose is one of: savings, emergency fund, necessities, guilt-free, investments. `[stated]`
 - "How much I own" is the sum of account balances, shown per account. `[stated]`
-- Balances are entered and edited by hand. Expenses do not change them automatically. `[proposed]`
+- Balances can be entered or edited by hand. When an actual transaction specifically selects an account, that transaction changes the account balance; an unassigned transaction does not. The balance effect must be reversible when the transaction is archived/restored or edited.
 - [ ] Adding an account with a name, purpose, and balance shows it in the account list and the total. `[proposed]`
 
 **F-003 Main and sub categories**
@@ -87,17 +76,18 @@ Criteria come from what you stated; `[proposed]` items are my drafts.
 - A category that has entries cannot be deleted. `[proposed]`
 
 **F-015 Payment methods and F-016 Tags**
-- A payment method is how an expense was paid: Cash, GCash, Bank Branch, and similar. It may be linked to an account. `[stated]`
-- Tags are custom labels the user creates (paid, not paid, debt, and so on). An entry can have several. `[stated]`
-- Tags apply to actual entries only. `[proposed]`
+- A payment method records how an expense was paid: Cash, GCash, GoTyme, Bank Branch, and similar. An account records where money is kept. Some services, such as GCash and GoTyme, may be both; cash is a payment method, not an account. `[stated]`
+- A payment method is required for every actual expense. `[stated]`
+- Tags are custom labels on actual entries only. Paid/not paid are statuses, not tags. `[stated]`
 - [ ] A saved actual expense shows its payment method, date, tags, and remarks. `[proposed]`
 
 **F-004 Add actual expense**
 - Flow: pick main category and optionally a sub category, enter amount in pesos, payment method, month (the day defaults to today and is not important), optional tags, optional remarks, optionally an account. `[stated]`
-- Payment method is required for an actual expense. `[proposed]`
+- Payment method is required for an actual expense. `[stated]`
+- Selecting an account for an actual transaction applies its balance effect; expected entries never change account balances. `[stated]`
 - [ ] A saved expense appears in lists and totals right away. `[proposed]`
 - [ ] With no connection, adding shows a clear error and loses nothing the user typed. `[proposed]`
-- Removing an entry is supported. TODO: edit behavior, and whether removal can be undone.
+- Transaction removal must be reversible, through archive/restore or another reversible deletion behavior. The implementation must reverse and reapply any account balance effect exactly once.
 
 **F-008 Expected income and expenses**
 - Expected entries are stored apart from actual ones, to project and plan ahead of the date. `[stated]`
@@ -106,9 +96,10 @@ Criteria come from what you stated; `[proposed]` items are my drafts.
 - The system may suggest a category. Mechanism (rule-based or AI): TODO.
 - [ ] An expected entry counts toward "expected" for its month and not toward "actual". `[proposed]`
 
-**F-017 Link actual to expected** (TBD)
-- When an actual entry fulfills an expected one, it can point to it, so the app shows which plans are done. One plan may be fulfilled by several entries. `[proposed]`
-- Without the link, expected and actual are still compared by month and category.
+**F-017 Link actual to expected**
+- Actual entries link to expected entries to support comparison. `[stated]`
+- One expected entry may be fulfilled by several actual entries. `[proposed]`
+- Reports can still compare totals by month and category when no item-level link exists.
 
 **F-012 Add actual income**
 - Income is recorded manually with an amount in pesos, a date, a main category, an optional sub category, and optional remarks. `[stated]`
@@ -118,7 +109,7 @@ Criteria come from what you stated; `[proposed]` items are my drafts.
 
 **F-006 Dashboard and F-007 Analytics**
 - Shows actual, expected, and past expenses. `[stated]`
-- Analytics: monthly total by category, and actual vs expected for the month. Also an expected summary per month: expected income, expected expenses, and expected left over. `[stated]`
+- Analytics: monthly and yearly totals by category, actual vs expected, and expected summaries. Left over is actual income minus actual expenses. `[stated]`
 - Left over: actual income minus actual expenses for the month. `[stated]` A projection using expected amounts comes later.
 - Entries are grouped by month, and by year for the long term. `[stated]` The default view is the current month. `[proposed]`
 - Exact days do not matter much; the app tracks generalized monthly totals. `[stated]`
@@ -136,8 +127,10 @@ Criteria come from what you stated; `[proposed]` items are my drafts.
 | Main category | A top level group of entries, either income or expense |
 | Sub category | A finer group inside one main category |
 | Payment method | How an expense was paid (Cash, GCash, Bank Branch) |
-| Tag | A custom label on an actual entry (paid, not paid, debt) |
-| Account | A bank account or wallet where money is held |
+| Tag | A custom label on an actual entry; paid/not paid are statuses, not tags |
+| Status | Paid/not paid state for an entry; exact scope and balance interaction still need definition |
+| Payment method | How an actual expense was paid; may overlap by name with an account but has a distinct role |
+| Account | A place where money is kept; selecting it on an actual transaction applies that transaction's balance effect |
 | Account purpose | The bucket an account's money is for: savings, emergency fund, necessities, guilt-free, or investments |
 | Left over | Actual income minus actual expenses for a period |
 | Period | A calendar month; months roll up into years `[stated]` |
@@ -152,10 +145,10 @@ Criteria come from what you stated; `[proposed]` items are my drafts.
 ## 6. Open Questions
 
 1. How does the system suggest categories for expected entries (rules from past entries, or AI)?
-2. Should adding an entry ever adjust an account balance, or stay fully manual?
-3. Can an account's purpose change over time, and do totals by purpose need history?
-4. Is the yearly view (F-014) in the MVP or later?
-5. Do tags also apply to expected entries, and are "paid" and "not paid" tags or a status?
-6. Is the actual to expected link (F-017) in the MVP?
-7. Does "repeated" income mean many entries under one sub category, or entries that repeat on their own?
-8. How should payment methods and accounts relate in the screens, since both list GCash and banks?
+2. Can an account's purpose change over time, and do totals by purpose need history?
+3. Does "repeated" income mean many entries under one subcategory, or entries that repeat on their own?
+4. What are the exact paid/not paid status values and which transaction types can use them?
+5. Does an unpaid actual expense with an account selected change that account balance immediately, or only when marked paid?
+6. Which generalized starter main categories should be offered, can users create/edit main categories, and is "Other" a category or an uncategorized option?
+7. Should expected income appear on the dashboard, apart from expected summaries?
+8. Can one expected entry link to multiple actual entries, such as partial fulfillment?
