@@ -65,7 +65,7 @@ All tables: `id uuid` primary key (except `transaction_tags`), `user_id text` ho
 | Column | Notes |
 |---|---|
 | `name` | Unique per user and type `[proposed]` |
-| `type` | `income` or `expense`. A sub category follows its main category's type |
+| `type` | `income` or `expense`. This separates income and expense category classifications even though they share a table. Category reads and pickers filter by the transaction's type. A subcategory follows its main category's type. |
 
 **sub_categories** `[stated]`
 | Column | Notes |
@@ -130,7 +130,7 @@ Tags attach to actual rows only. `[stated]`
 4. Actual and expected are separate tables. `[stated]` Past expenses are not a table or flag: they are actual expense rows dated in earlier periods.
 5. Transaction and report totals are computed, never stored: monthly/yearly totals by category, actual vs expected, left over (actual income minus actual expenses), and total owned (sum of current account balances). Account balances are updated by a selected actual transaction as specified below.
 6. Left over uses `actual_transactions` only. Expected rows never count toward it. `[stated]`
-7. Categories are two tables and one level deep: a subcategory belongs to exactly one main category. A transaction may reference a main category alone. `[stated]`
+7. Income and expense categories are separate classifications keyed by `main_categories.type`; do not present them as one mixed category list. Each classification has main and subcategories one level deep. A transaction may reference a main category alone. `[stated]`
 8. Every link between a user's rows must stay inside that user. RLS alone does not guarantee this, because a foreign key check ignores RLS. Use composite foreign keys on `(user_id, id)`, which work the same with a `text` `user_id`. `[proposed]`
 9. A subcategory must belong to the transaction's main category. `sub_categories` has a unique key on `(user_id, main_category_id, id)`, and both transaction tables reference it with `(user_id, main_category_id, sub_category_id)`. When `sub_category_id` is null the check is skipped, which is the intended optional behavior. `[proposed]`
 10. A transaction's `type` must equal its main category's `type`. `main_categories` has a unique key on `(user_id, id, type)`, and both transaction tables reference it with `(user_id, main_category_id, type)`. `[proposed]`
@@ -154,7 +154,7 @@ Tags attach to actual rows only. `[stated]`
 
 ## 5. Defaults and Derived Data
 
-- **Starter categories:** the owner provided ten generalized main-category labels in `PRD.md` section 3.1. These are intended as expense-side starter categories; income defaults remain undecided. Whether onboarding automatically copies them to each user, and whether users can add or rename main categories, remain open. Subcategories are intended to be more customizable. The meaning of Savings in expense reports and account balances needs a product decision. There is no trigger on `auth.users`, because Clerk users are not rows in Supabase. `[stated]`
+- **Starter categories:** the owner provided ten generalized expense main-category labels and six income main-category labels in `PRD.md` section 3.1. They are distinct classifications selected by `main_categories.type`. Whether onboarding automatically copies either set to each user, and whether users can add or rename main categories, remain open. Subcategories are intended to be more customizable. The meaning of Savings in expense reports and account balances needs a product decision. There is no trigger on `auth.users`, because Clerk users are not rows in Supabase. `[stated]`
 - **Seeding mechanism:** if the ten starter categories are copied automatically, initialize them on first app entry through a server-side function, not an `auth.users` trigger. Clerk users have no rows in that table. This is application data initialization rather than an authentication event. `[proposed]`
 - **Shape:** a Postgres function called through a repository in `packages/data`. It runs as the caller, so `user_id` comes from the token's `sub` claim and RLS still applies. An Edge Function is the alternative if the logic outgrows SQL. `[proposed]`
 - **Idempotent and race-safe:** if starter categories are copied automatically, a repeated or concurrent call (two devices, a retry) must never duplicate them. Seeding needs a per-user marker that the function claims atomically (`user_settings.seeded_at`), not a check for "no categories yet", because a user may legitimately delete or rename every category later. `[proposed]`

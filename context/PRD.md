@@ -29,7 +29,7 @@ Login, then Dashboard (actual, expected, and past expenses), then a screen per e
 |---|---|---|---|
 | F-001 | Sign in and account creation | MVP | Implemented in the mobile app: custom email/password flow via Clerk; username required at sign-up, email verification, password reset, protected signed-in routes, sign-out, and supported email/phone/TOTP/backup-code verification (`RULES.md` 7b) |
 | F-002 | Accounts (bank accounts and wallets) | MVP | Name, balance, and purpose label; actual transactions may update a selected account balance |
-| F-003 | Main and sub categories | MVP | Separate income and expense lists; ten generalized expense starter labels are specified in 3.1, with customizable subcategories |
+| F-003 | Main and sub categories | MVP | Income and expense are separate category classifications; ten generalized expense starter labels are specified in 3.1, with customizable subcategories |
 | F-004 | Add actual expense (manual) | MVP | Money already spent; requires a payment method; may select an account whose balance is updated |
 | F-005 | Category screen | MVP | Expenses per main category and sub category |
 | F-006 | Dashboard | MVP | Actual, expected, and past |
@@ -53,9 +53,9 @@ Login, then Dashboard (actual, expected, and past expenses), then a screen per e
 
 "And probably more" on the AI side is noted but not specified. `[stated]`
 
-### 3.1 Generalized main categories
+### 3.1 Generalized expense categories
 
-The owner's Excel tracker uses user-created categories. For app onboarding, use these ten generalized starter main-category labels, with subcategories remaining more customizable. `[stated]`
+The owner's Excel tracker uses user-created categories. Treat income and expense categories as separate classifications of transactions, not as one mixed category list. The following ten generalized starter main-category labels are for expenses; subcategories remain more customizable. `[stated]`
 
 | # | Starter main category |
 |---|---|
@@ -70,7 +70,18 @@ The owner's Excel tracker uses user-created categories. For app onboarding, use 
 | 9 | Gifts & Giving |
 | 10 | Savings, Installments & Debt |
 
-The exact labels are owner-provided. The existing data model assigns each main category an `income` or `expense` type; these starter groups are intended for expense organization, while income-category defaults remain undecided. Whether users can add or rename main categories and whether to provide an additional "Other" category also remain open. Savings may represent an allocation or transfer rather than spending, so its effect on expense reports and account balances needs a product decision before implementation. Subcategories should be user-customizable.
+Income is a separate category classification, with these owner-provided starter main-category labels: `[stated]`
+
+| # | Starter main category |
+|---|---|
+| 1 | Salary |
+| 2 | Business |
+| 3 | Investments |
+| 4 | Freelance |
+| 5 | Gifts |
+| 6 | Other Income |
+
+The labels in both lists are owner-provided. Whether users can add or rename main categories and whether to provide another "Other" category also remain open. Savings may represent an allocation or transfer rather than spending, so its effect on expense reports and account balances needs a product decision before implementation. Subcategories should be user-customizable.
 
 ### 3.2 Feature details
 
@@ -84,7 +95,7 @@ Criteria come from what you stated; `[proposed]` items are my drafts.
 - [ ] Adding an account with a name, purpose, and balance shows it in the account list and the total. `[proposed]`
 
 **F-003 Main and sub categories**
-- Main categories and sub categories are separate lists, for both income and expenses. `[stated]`
+- Income and expense transactions use separate main-category classifications. The category picker shows only categories matching the selected transaction type. `[stated]`
 - A sub category belongs to one main category. An entry may use a main category alone. `[proposed]`
 - A category that has entries cannot be deleted. `[proposed]`
 

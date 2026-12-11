@@ -59,7 +59,7 @@ The wordmark is the word "Balansi" in Nunito Sans. A logo and app icon are not d
 1. Whether expected income shows on the dashboard.
 2. How zero or negative account balances are shown.
 3. How a not-paid actual expense with a selected account affects that account's balance.
-4. Whether users can add/rename the ten starter main categories and how they are initialized.
+4. Whether users can add/rename the starter expense and income categories and how they are initialized; the two classifications stay separate.
 5. How the Savings category is represented in transaction entry and reports.
 6. Yearly report controls and layout.
 7. Font loading and chart implementation dependencies.
