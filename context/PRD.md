@@ -29,7 +29,7 @@ Login, then Dashboard (actual, expected, and past expenses), then a screen per e
 |---|---|---|---|
 | F-001 | Sign in and account creation | MVP | Implemented in the mobile app: custom email/password flow via Clerk; username required at sign-up, email verification, password reset, protected signed-in routes, sign-out, and supported email/phone/TOTP/backup-code verification (`RULES.md` 7b) |
 | F-002 | Accounts (bank accounts and wallets) | MVP | Name, balance, and purpose label; actual transactions may update a selected account balance |
-| F-003 | Main and sub categories | MVP | Income and expense are separate category classifications; ten generalized expense starter labels are specified in 3.1, with customizable subcategories |
+| F-003 | Main and sub categories | MVP | Income and expense are separate category classifications; eleven generalized expense starter labels are specified in 3.1, with customizable subcategories |
 | F-004 | Add actual expense (manual) | MVP | Money already spent; requires a payment method; may select an account whose balance is updated |
 | F-005 | Category screen | MVP | Expenses per main category and sub category |
 | F-006 | Dashboard | MVP | Actual, expected, and past |
@@ -71,6 +71,7 @@ The owner's Excel tracker uses user-created categories. Treat income and expense
 | 8 | Entertainment & Lifestyle |
 | 9 | Gifts & Giving |
 | 10 | Savings, Installments & Debt |
+| 11 | Miscellaneous |
 
 **Income categories**
 
@@ -85,7 +86,7 @@ Income is a separate category classification, with these owner-provided starter 
 | 5 | Gifts |
 | 6 | Other Income |
 
-The labels in both lists are owner-provided. Whether users can add or rename main categories and whether to provide another "Other" category also remain open. Savings may represent an allocation or transfer rather than spending, so its effect on expense reports and account balances needs a product decision before implementation. Subcategories should be user-customizable.
+The labels in both lists are owner-provided. Miscellaneous is the catch-all for other expenses. Whether users can add or rename main categories remains open. Savings may represent an allocation or transfer rather than spending, so its effect on expense reports and account balances needs a product decision before implementation. Subcategories should be user-customizable.
 
 ### 3.2 Feature details
 
@@ -177,6 +178,6 @@ Criteria come from what you stated; `[proposed]` items are my drafts.
 3. Does "repeated" income mean many entries under one subcategory, or entries that repeat on their own?
 4. What are the exact paid/not paid status values and which transaction types can use them?
 5. Does an unpaid actual expense with an account selected change that account balance immediately, or only when marked paid?
-6. Which generalized starter main categories should be offered, can users create/edit main categories, and is "Other" a category or an uncategorized option?
+6. Can users create or edit main categories beyond the starter lists?
 7. Should expected income appear on the dashboard, apart from expected summaries?
 8. Can one expected entry link to multiple actual entries, such as partial fulfillment?

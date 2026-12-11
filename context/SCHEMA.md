@@ -154,8 +154,8 @@ Tags attach to actual rows only. `[stated]`
 
 ## 5. Defaults and Derived Data
 
-- **Starter categories:** the owner provided ten generalized expense main-category labels and six income main-category labels in `PRD.md` section 3.1. They are distinct classifications selected by `main_categories.type`. Whether onboarding automatically copies either set to each user, and whether users can add or rename main categories, remain open. Subcategories are intended to be more customizable. The meaning of Savings in expense reports and account balances needs a product decision. There is no trigger on `auth.users`, because Clerk users are not rows in Supabase. `[stated]`
-- **Seeding mechanism:** if the ten starter categories are copied automatically, initialize them on first app entry through a server-side function, not an `auth.users` trigger. Clerk users have no rows in that table. This is application data initialization rather than an authentication event. `[proposed]`
+- **Starter categories:** the owner provided eleven generalized expense main-category labels and six income main-category labels in `PRD.md` section 3.1. They are distinct classifications selected by `main_categories.type`; Miscellaneous is the catch-all for other expenses. Whether onboarding automatically copies either set to each user, and whether users can add or rename main categories, remain open. Subcategories are intended to be more customizable. The meaning of Savings in expense reports and account balances needs a product decision. There is no trigger on `auth.users`, because Clerk users are not rows in Supabase. `[stated]`
+- **Seeding mechanism:** if the starter categories are copied automatically, initialize them on first app entry through a server-side function, not an `auth.users` trigger. Clerk users have no rows in that table. This is application data initialization rather than an authentication event. `[proposed]`
 - **Shape:** a Postgres function called through a repository in `packages/data`. It runs as the caller, so `user_id` comes from the token's `sub` claim and RLS still applies. An Edge Function is the alternative if the logic outgrows SQL. `[proposed]`
 - **Idempotent and race-safe:** if starter categories are copied automatically, a repeated or concurrent call (two devices, a retry) must never duplicate them. Seeding needs a per-user marker that the function claims atomically (`user_settings.seeded_at`), not a check for "no categories yet", because a user may legitimately delete or rename every category later. `[proposed]`
 - It is added by its own migration and does not block the table migration.
@@ -170,7 +170,7 @@ Tags attach to actual rows only. `[stated]`
 
 ## 7. Open Items
 
-- Whether the ten starter main categories are automatically copied to each user; whether users can add/rename main categories; and whether "Other" is a category or uncategorized option.
+- Whether the starter main categories are automatically copied to each user and whether users can add/rename main categories.
 - How the Savings grouping is classified and counted in expense reports and account balance changes.
 - Exact paid/not paid status values and which transaction types may have a status.
 - Whether a not-paid actual expense with an account selected changes the account balance immediately or only when marked paid.
