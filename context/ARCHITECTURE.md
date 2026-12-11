@@ -134,7 +134,7 @@ See `SCHEMA.md` for the proposed entities and detailed data invariants.
 
 - When database work begins, schema changes must be versioned in `supabase/migrations/`; do not make manual dashboard changes. The directory does not exist yet.
 - Until migrations exist, `SCHEMA.md` is the proposed model. Once migrations exist, they define the implemented columns and types.
-- Generalized starter main categories are under consideration; the owner's current Excel categories are user-created, and the seed list is not approved. If starter categories are adopted, initialize them idempotently through the repository on first app entry (`SCHEMA.md` section 5).
+- Income and expense categories are separate classifications, represented by `main_categories.type`; category reads and pickers filter by the transaction type. The owner has provided eleven expense and six income starter labels in `PRD.md` section 3.1; Miscellaneous is the catch-all for other expenses. Automatic copying and main-category customization remain undecided. Subcategories are intended to be more customizable; the Savings category's accounting semantics remain unresolved (`SCHEMA.md` section 5).
 - Actual transactions that select an account change its balance. Account and transaction changes, including edit/archive/restore, must update or reverse that effect atomically. Expected transactions and actual transactions without a selected account do not change balances. Payment status behavior for unpaid rows remains open.
 - Monthly and yearly reports are MVP requirements. Transaction/report totals are derived from rows; current account balances reflect manual edits and selected actual transaction effects (`SCHEMA.md`).
 - Deleting a Clerk user must also delete that user's rows. Because Clerk identity is external and has no database foreign key, account deletion needs a secure, idempotent server-side cleanup workflow with retry behavior.
@@ -160,6 +160,6 @@ Naming conventions for feature folders, repositories, hooks, and files are still
 - How to test RLS and the Clerk third-party auth setup in local development and CI.
 - Whether reports use SQL views or functions; preserve caller RLS in either approach and verify behavior before relying on it.
 - File storage, analytics region, and deployment details are not needed for the current MVP implementation and remain undecided where not specified in `RULES.md` or `PRD.md`.
-- The exact starter category list and whether users can create/edit main categories; paid/not-paid status scope and whether unpaid expenses affect selected account balances; and account balance persistence/manual adjustment semantics.
+- Whether starter categories are copied automatically and whether users can create/edit main categories; Savings category accounting semantics; paid/not-paid status scope and whether unpaid expenses affect selected account balances; and account balance persistence/manual adjustment semantics.
 
 Do not resolve these by inference in feature work. Check the relevant product and rules documents, then record an agreed decision here when one is made.

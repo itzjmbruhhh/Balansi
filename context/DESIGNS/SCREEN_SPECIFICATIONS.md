@@ -79,7 +79,7 @@ The Dashboard also renders a My Accounts section whose current component contain
 
 Past expenses are actual rows from earlier months. They appear when the month control moves backward. There is no separate "Past" tab.
 
-**Sample content.** Pesos, two decimals. Category examples are provisional until the starter main-category list is approved. The Figma frames label every number "Sample data".
+**Sample content.** Pesos, two decimals. Use the owner-provided expense and income category labels in `PRD.md` section 3.1 as separate classifications. The Figma frames label every number "Sample data".
 
 **States.**
 - **Loading.** Title and month control stay. No fake amounts. A quiet loading line sits where the hero will be.
@@ -127,7 +127,7 @@ Proposed additions: subcategory, a month control instead of a calendar, an optio
 **Layout inside the sheet.**
 - Amount entry first, centered, peso prefix at about 70% of the amount size, green caret, no input box, system number pad.
 - Then the Expense / Income choice, then Actual / Expected.
-- Then category, month, account, note.
+- Then the category list filtered to the selected income/expense classification, then month, account, note.
 - Category opens an in-sheet pane with categories and subcategories and a back arrow. No second sheet is stacked. `[stated]`
 - Primary button full width: "Save expense" or "Save income". Disabled until amount and category are present.
 
@@ -155,7 +155,8 @@ These are blueprints for future destinations; the current signed-in routes still
 - Reversible transaction removal (archive and restore behavior) is an MVP requirement, but its controls and confirmation states are not designed yet.
 - Whether a not-paid actual expense with an account selected changes the account balance immediately or only when marked paid.
 - Yearly report controls, layout, and empty/loading/error states.
-- The finalized starter main-category list and category creation/editing controls.
+- Whether users can add or rename main categories and how starter categories are initialized.
+- How the Savings category is represented in transaction entry and reports.
 - Balances at zero or below, for example a credit card. The donut excludes them. Confirm this is acceptable.
 - Font loading and chart implementation dependencies.
 - Haptics.
