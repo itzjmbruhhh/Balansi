@@ -154,10 +154,10 @@ Tags attach to actual rows only. `[stated]`
 
 ## 5. Defaults and Derived Data
 
-- **Starter categories:** the owner currently creates categories in an Excel tracker. Generalized starter main categories are being considered to make onboarding easier; their exact list and whether users can create/edit main categories are unresolved. Subcategories are intended to be more customizable. Do not seed the current example names as approved defaults. There is no trigger on `auth.users`, because Clerk users are not rows in Supabase. `[stated]`
-- **Seeding mechanism:** if starter categories are approved, initialize them on first app entry through a server-side function, not an `auth.users` trigger. Clerk users have no rows in that table. This is application data initialization rather than an authentication event. `[proposed]`
+- **Starter categories:** the owner provided ten generalized main-category labels in `PRD.md` section 3.1. These are intended as expense-side starter categories; income defaults remain undecided. Whether onboarding automatically copies them to each user, and whether users can add or rename main categories, remain open. Subcategories are intended to be more customizable. The meaning of Savings in expense reports and account balances needs a product decision. There is no trigger on `auth.users`, because Clerk users are not rows in Supabase. `[stated]`
+- **Seeding mechanism:** if the ten starter categories are copied automatically, initialize them on first app entry through a server-side function, not an `auth.users` trigger. Clerk users have no rows in that table. This is application data initialization rather than an authentication event. `[proposed]`
 - **Shape:** a Postgres function called through a repository in `packages/data`. It runs as the caller, so `user_id` comes from the token's `sub` claim and RLS still applies. An Edge Function is the alternative if the logic outgrows SQL. `[proposed]`
-- **Idempotent and race-safe:** if starter categories are approved, a repeated or concurrent call (two devices, a retry) must never duplicate them. Seeding needs a per-user marker that the function claims atomically (`user_settings.seeded_at`), not a check for "no categories yet", because a user may legitimately delete or rename every category later. `[proposed]`
+- **Idempotent and race-safe:** if starter categories are copied automatically, a repeated or concurrent call (two devices, a retry) must never duplicate them. Seeding needs a per-user marker that the function claims atomically (`user_settings.seeded_at`), not a check for "no categories yet", because a user may legitimately delete or rename every category later. `[proposed]`
 - It is added by its own migration and does not block the table migration.
 - **Views** `[proposed]`: actual views exclude archived rows; expected views read `expected_transactions`. Group by month and year and category. `v_expected_summary` returns expected income, expected expenses, and expected leftover for both reporting periods. A view must preserve caller RLS; verify behavior before relying on it.
 - **Actual vs expected:** compare the two tables by month and category with a join. No union is needed.
@@ -170,7 +170,8 @@ Tags attach to actual rows only. `[stated]`
 
 ## 7. Open Items
 
-- Exact starter main categories, whether users can create/edit main categories, and whether "Other" is a category or uncategorized option.
+- Whether the ten starter main categories are automatically copied to each user; whether users can add/rename main categories; and whether "Other" is a category or uncategorized option.
+- How the Savings grouping is classified and counted in expense reports and account balance changes.
 - Exact paid/not paid status values and which transaction types may have a status.
 - Whether a not-paid actual expense with an account selected changes the account balance immediately or only when marked paid.
 - "Repeated" income: the draft allows many entries per sub category. Auto-repeating entries are recurring transactions, which `PRD.md` leaves out of the MVP.

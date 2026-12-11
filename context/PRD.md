@@ -29,7 +29,7 @@ Login, then Dashboard (actual, expected, and past expenses), then a screen per e
 |---|---|---|---|
 | F-001 | Sign in and account creation | MVP | Implemented in the mobile app: custom email/password flow via Clerk; username required at sign-up, email verification, password reset, protected signed-in routes, sign-out, and supported email/phone/TOTP/backup-code verification (`RULES.md` 7b) |
 | F-002 | Accounts (bank accounts and wallets) | MVP | Name, balance, and purpose label; actual transactions may update a selected account balance |
-| F-003 | Main and sub categories | MVP | Separate income and expense lists; starter main categories are being considered, with customizable subcategories |
+| F-003 | Main and sub categories | MVP | Separate income and expense lists; ten generalized expense starter labels are specified in 3.1, with customizable subcategories |
 | F-004 | Add actual expense (manual) | MVP | Money already spent; requires a payment method; may select an account whose balance is updated |
 | F-005 | Category screen | MVP | Expenses per main category and sub category |
 | F-006 | Dashboard | MVP | Actual, expected, and past |
@@ -53,11 +53,24 @@ Login, then Dashboard (actual, expected, and past expenses), then a screen per e
 
 "And probably more" on the AI side is noted but not specified. `[stated]`
 
-### 3.1 Starter category direction `[proposed]`
+### 3.1 Generalized main categories
 
-The owner's Excel tracker uses user-created categories. For app onboarding, generalized starter main categories may help users get started, while subcategories should remain more customizable. The exact starter list, whether users can create/edit main categories, and whether to offer an "Other" option are unresolved. Savings, emergency fund, and investments are account purposes (F-011), not automatically expense categories.
+The owner's Excel tracker uses user-created categories. For app onboarding, use these ten generalized starter main-category labels, with subcategories remaining more customizable. `[stated]`
 
-Possible examples mentioned by the owner include House Bills, Salary, Investments, Misc, and Other. These are examples only, not an approved seed list or final income/expense classification. A subcategory may be user-defined, such as an employer beneath Salary.
+| # | Starter main category |
+|---|---|
+| 1 | Housing |
+| 2 | Food & Groceries |
+| 3 | Utilities and Connectivity |
+| 4 | Transportation |
+| 5 | Healthcare and Insurance |
+| 6 | Personal Care & Clothing |
+| 7 | Family, Kids & Pets |
+| 8 | Entertainment & Lifestyle |
+| 9 | Gifts & Giving |
+| 10 | Savings, Installments & Debt |
+
+The exact labels are owner-provided. The existing data model assigns each main category an `income` or `expense` type; these starter groups are intended for expense organization, while income-category defaults remain undecided. Whether users can add or rename main categories and whether to provide an additional "Other" category also remain open. Savings may represent an allocation or transfer rather than spending, so its effect on expense reports and account balances needs a product decision before implementation. Subcategories should be user-customizable.
 
 ### 3.2 Feature details
 
