@@ -53,9 +53,11 @@ Login, then Dashboard (actual, expected, and past expenses), then a screen per e
 
 "And probably more" on the AI side is noted but not specified. `[stated]`
 
-### 3.1 Generalized expense categories
+### 3.1 Generalized category classifications
 
-The owner's Excel tracker uses user-created categories. Treat income and expense categories as separate classifications of transactions, not as one mixed category list. The following ten generalized starter main-category labels are for expenses; subcategories remain more customizable. `[stated]`
+The owner's Excel tracker uses user-created categories. Treat income and expense categories as separate classifications of transactions, not as one mixed category list. Subcategories remain more customizable. `[stated]`
+
+**Expense categories**
 
 | # | Starter main category |
 |---|---|
@@ -69,6 +71,8 @@ The owner's Excel tracker uses user-created categories. Treat income and expense
 | 8 | Entertainment & Lifestyle |
 | 9 | Gifts & Giving |
 | 10 | Savings, Installments & Debt |
+
+**Income categories**
 
 Income is a separate category classification, with these owner-provided starter main-category labels: `[stated]`
 
