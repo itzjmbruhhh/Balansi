@@ -81,7 +81,7 @@ All tables: `id uuid` primary key (except `transaction_tags`), `user_id text` ho
 | `sub_category_id` | Optional; must belong to the main category |
 | `account_id` | Optional. When selected, the actual transaction changes this account's balance atomically. An unassigned transaction does not change an account balance. |
 | `payment_method_id` | Required for expenses. Payment method is distinct from account; income may omit it. `[stated]` |
-| `expected_transaction_id` | Optional link to the expected entry being compared/fulfilled. One expected entry may link to multiple actual entries. `[stated]` |
+| `expected_transaction_id` | Optional link to the expected entry being compared/fulfilled. One expected entry may link to multiple actual entries if this proposed behavior is approved. `[proposed]` |
 | `status` | Paid/not paid is a status, not a tag. Exact allowed values, applicability, and whether an unpaid entry posts to a selected account remain to be decided. |
 | `archived_at` | Optional timestamp for reversible removal. Archived entries are excluded from active reports and their account balance effect is reversed; restoring reapplies it. `[stated]` |
 | `amount_minor` | `bigint` centavos, always greater than 0; `type` gives the direction |
