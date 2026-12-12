@@ -54,7 +54,7 @@ The figures have distinct meanings and scopes. Total owned and the purpose donut
 | Closing a filled sheet | System alert "Discard this entry?" |
 | Theme default | Follows the system theme |
 | Logo | The word "Balansi" in Nunito Sans for now; no generated symbol |
-| Edit and delete | Out of this pass; Category detail lists transactions only |
+| Transaction actions | Edit controls are not specified; reversible transaction removal is an MVP requirement, with UI details still open |
 | Gradient | Limited to the current Dashboard Total Owned card; the proposed monthly summary card remains solid Oak |
 | Text contrast | `[proposed]` extra tokens `action-text`, `positive-text`, `negative-text` for light mode, pending a real contrast check |
 
@@ -71,9 +71,9 @@ Respect `[stated]`, `[proposed]`, and `TODO` labels. Product requirements and im
 ## Decisions still open
 
 - Whether expected income appears on the dashboard.
-- Whether saving a transaction affects account balances (the schema draft says no).
 - How zero or negative account balances are shown.
-- Whether transaction edits and deletes enter scope after this pass.
+- Whether a not-paid actual expense with a selected account changes that balance immediately or only when marked paid.
+- How the MVP's required reversible transaction removal (archive and restore) is exposed; its controls and confirmation states remain unspecified.
 - A real logo and wordmark treatment. The configured app icon is still Expo starter artwork, not a designed Balansi asset.
 - Haptics, font loading, and chart implementation dependencies.
 - Whether the proposed light-mode text contrast tokens are accepted after a real contrast check.
