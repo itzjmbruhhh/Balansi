@@ -1,12 +1,15 @@
-import { View, Text } from 'react-native'
-import React from 'react'
+import { View, Text } from "react-native";
+import ViewAllButton from "./ViewAllButton";
 
 const MyAccounts = () => {
   return (
     <View className="dashboard-section-container">
-      <Text className="dashboard-section-header">My Accounts</Text>
+      <View className="my-accounts-header-row">
+        <Text className="dashboard-section-header">My Accounts</Text>
+        <ViewAllButton href="/(tabs)/Accounts" />
+      </View>
     </View>
-  )
-}
+  );
+};
 
-export default MyAccounts
+export default MyAccounts;

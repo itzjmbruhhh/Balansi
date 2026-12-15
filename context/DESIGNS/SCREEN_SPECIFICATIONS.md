@@ -59,7 +59,7 @@ Add is a circular primary action raised at the center of the tab bar. It stays v
 
 The Dashboard also renders four Explore cards in a wrapping two-column grid: Insights, Subscriptions, Goals, and Ask AI. Titles and transformed SVG icons come from `apps/mobile/constants/data.ts`. The cards show Oak 500 icons in light mode and Oak 200 icons in dark mode. They are Pressables with pressed surface feedback, but have no actions wired; the cards do not represent implemented destinations or features.
 
-The Dashboard also renders a My Accounts section whose current component contains only the section heading; account rows and live account data are not implemented.
+The Dashboard also renders a My Accounts section with a trailing View All action that opens the Accounts tab. This shared action accepts a route target so other sections can use it for their own destinations. It uses the existing text-action treatment, keeps a minimum 44pt touch target, and pairs its label with a small directional arrow. Account rows and live account data are not implemented.
 
 **Two scopes.** "Now" figures do not change with the month, because balances have no history. "This month" figures follow the month control. `[stated]`
 

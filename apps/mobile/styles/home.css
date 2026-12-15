@@ -103,5 +103,19 @@
 
 
   /* My Accounts Styles */
+  .my-accounts-header-row {
+    @apply flex-row items-center;
+  }
 
+  .my-accounts-header-row .dashboard-section-header {
+    @apply mb-0;
+  }
+
+  .dashboard-view-all-button {
+    @apply ml-auto min-h-11 flex-row items-center gap-1 pl-3 active:opacity-70;
+  }
+
+  .dashboard-view-all-label {
+    @apply text-sm font-extrabold text-muted-foreground;
+  }
 }
