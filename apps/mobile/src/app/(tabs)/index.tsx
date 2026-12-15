@@ -22,11 +22,12 @@ export default function Index() {
     );
   const { text: greeting, icon: greetingIcon } = getTimeGreeting(currentDate);
   const headerProps = { greeting, greetingIcon, selectedMonth: currentDate };
+  const onPressAccounts = () => router.navigate("/(tabs)/Accounts");
   const summaryCardProps = {
     totalOwnedMinor,
     monthlyIncomeMinor,
     monthlyExpensesMinor,
-    onPressAccounts: () => router.navigate("/(tabs)/Accounts"),
+    onPressAccounts,
   };
 
   return (
@@ -34,7 +35,7 @@ export default function Index() {
       <DashboardHeader {...headerProps} />
       <SummaryCard {...summaryCardProps} />
       <ExploreList />
-      <MyAccounts />
+      <MyAccounts onPressAccounts={onPressAccounts} />
     </ScreenContainer>
   );
 }
