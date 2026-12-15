@@ -35,7 +35,7 @@ export default function Index() {
       <DashboardHeader {...headerProps} />
       <SummaryCard {...summaryCardProps} />
       <ExploreList />
-      <MyAccounts onPressAccounts={onPressAccounts} />
+      <MyAccounts />
     </ScreenContainer>
   );
 }

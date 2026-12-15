@@ -111,11 +111,11 @@
     @apply mb-0;
   }
 
-  .my-accounts-view-all {
+  .dashboard-view-all-button {
     @apply ml-auto min-h-11 flex-row items-center gap-1 pl-3 active:opacity-70;
   }
 
-  .my-accounts-view-all-label {
+  .dashboard-view-all-label {
     @apply text-sm font-extrabold text-muted-foreground;
   }
 }
