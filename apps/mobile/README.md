@@ -1,45 +1,28 @@
-# Welcome to your Expo app 👋
+# Balansi Mobile App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Balansi is a mobile-first personal finance tracker for Philippine pesos. This app uses Expo, React Native, TypeScript, Expo Router, NativeWind, and Clerk.
+
+The current app includes Clerk sign-in and sign-up flows and a signed-in tab shell. Dashboard figures use a hard-coded fixture, not live finance data. Categories, Accounts, and Add are placeholders; transaction entry and finance data access are not implemented.
 
 ## Get started
 
-1. Install dependencies
+1. From the repository root, install workspace dependencies:
 
    ```bash
-   npm install
+   pnpm install
    ```
 
-2. Start the app
+2. Set `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY` in `apps/mobile/.env`, then start the mobile app from the repository root:
 
    ```bash
-   npx expo start
+   pnpm mobile
    ```
 
-In the output, you'll find options to open the app in a
+From `apps/mobile`, the platform-specific scripts are `pnpm android`, `pnpm ios`, and `pnpm web`. Routes and screens live under `src/app`, using [Expo Router file-based routing](https://docs.expo.dev/router/introduction).
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Checks
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+From the repository root, run `pnpm check` for workspace lint, type-check, and test scripts. The mobile package currently defines lint and type-check scripts, but no test script.
 
 ## Learn more
 
