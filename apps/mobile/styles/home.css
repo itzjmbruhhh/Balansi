@@ -118,4 +118,21 @@
   .dashboard-view-all-label {
     @apply text-sm font-extrabold text-muted-foreground;
   }
+
+  /* Account Card Styles */
+  .account-card {
+    @apply border-1 border-red-500 p-4 rounded-xl h-[7.75rem] w-[16rem];
+  }
+
+  .account-card-row {
+    @apply flex-row gap-2 h-[50%] border-1 border-blue-500;
+  }
+
+  .account-card-title {
+    @apply text-row-size color-palette-neutral-0;
+  }
+
+  .account-card-amount {
+    @apply text-amount-lg-size font-extrabold color-palette-neutral-0
+  }
 }
