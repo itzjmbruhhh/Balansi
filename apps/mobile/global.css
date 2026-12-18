@@ -152,35 +152,162 @@
 
 /* NativeWind Theme tokens */
 @theme {
-  /* Color tokens */
-  --color-background: var(--color-background);
-  --color-surface: var(--color-surface);
-  --color-surface-secondary: var(--color-surface-secondary);
-
-  --color-primary: var(--color-primary);
-  --color-primary-pressed: var(--color-primary-pressed);
-
-  --color-foreground: var(--color-foreground);
-  --color-muted-foreground: var(--color-muted-foreground);
-
-  --color-border: var(--color-border);
-  --color-tab-add: var(--color-tab-add);
-  --color-tab-add-pressed: var(--color-tab-add-pressed);
-  --color-tab-add-icon: var(--color-tab-add-icon);
-
+  /* Brand Palette Colors */
   --color-palette-oak-50: var(--palette-oak-50);
   --color-palette-oak-200: var(--palette-oak-200);
   --color-palette-oak-300: var(--palette-oak-300);
+  --color-palette-oak-bright: var(--palette-oak-bright);
   --color-palette-oak-500: var(--palette-oak-500);
   --color-palette-oak-600: var(--palette-oak-600);
   --color-palette-oak-900: var(--palette-oak-900);
 
-  /* Typography tokens */
+  /* Positive Palette Colors */
+  --color-palette-green-50: var(--palette-green-50);
+  --color-palette-green-400: var(--palette-green-400);
+  --color-palette-green-500: var(--palette-green-500);
+  --color-palette-green-600: var(--palette-green-600);
+  --color-palette-green-700: var(--palette-green-700);
+  --color-palette-green-900: var(--palette-green-900);
+  --color-palette-forest-900: var(--palette-forest-900);
+
+  /* Negative Palette Colors */
+  --color-palette-red-400: var(--palette-red-400);
+  --color-palette-red-500: var(--palette-red-500);
+  --color-palette-red-700: var(--palette-red-700);
+
+  /* Warning Palette Colors */
+  --color-palette-amber-400: var(--palette-amber-400);
+  --color-palette-amber-500: var(--palette-amber-500);
+  --color-palette-gold-500: var(--palette-gold-500);
+
+  /* Accent Palette Colors */
+  --color-palette-teal-500: var(--palette-teal-500);
+  --color-palette-lilac-500: var(--palette-lilac-500);
+
+  /* Neutral Palette Colors */
+  --color-palette-neutral-0: var(--palette-neutral-0);
+  --color-palette-neutral-50: var(--palette-neutral-50);
+  --color-palette-neutral-100: var(--palette-neutral-100);
+  --color-palette-neutral-200: var(--palette-neutral-200);
+  --color-palette-neutral-300: var(--palette-neutral-300);
+  --color-palette-neutral-500: var(--palette-neutral-500);
+  --color-palette-neutral-900: var(--palette-neutral-900);
+
+  /* Night Palette Colors */
+  --color-palette-night-100: var(--palette-night-100);
+  --color-palette-night-300: var(--palette-night-300);
+  --color-palette-night-500: var(--palette-night-500);
+  --color-palette-night-700: var(--palette-night-700);
+  --color-palette-night-800: var(--palette-night-800);
+  --color-palette-night-900: var(--palette-night-900);
+  --color-palette-night-950: var(--palette-night-950);
+
+  /* Brand Overlay Colors */
+  --color-light-on-brand-85: var(--light-color-on-brand-85);
+  --color-light-on-brand-80: var(--light-color-on-brand-80);
+  --color-dark-on-brand-85: var(--dark-color-on-brand-85);
+  --color-dark-on-brand-80: var(--dark-color-on-brand-80);
+
+  /* Scrim Colors */
+  --color-light-scrim: var(--light-color-scrim);
+  --color-dark-scrim: var(--dark-color-scrim);
+
+  /* Surface Colors */
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-secondary: var(--color-surface-secondary);
+
+  /* Action Colors */
+  --color-primary: var(--color-primary);
+  --color-primary-pressed: var(--color-primary-pressed);
+
+  /* Text Colors */
+  --color-foreground: var(--color-foreground);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --text-foreground-color: var(--palette-neutral-900);
+
+  /* Border Colors */
+  --color-border: var(--color-border);
+
+  /* Tab Colors */
+  --color-tab-add: var(--color-tab-add);
+  --color-tab-add-pressed: var(--color-tab-add-pressed);
+  --color-tab-add-icon: var(--color-tab-add-icon);
+
+  /* Font Family Typography */
   --font-hero: var(--typography-font-family);
-  --text-hero-size: var(--typography-hero-font-size);
-  --text-title-size: var(--typography-title-font-size);
-  --text-subtitle-size: var(--typography-delta-font-size);
   --font-nunito: var(--typography-font-family);
 
-  --text-foreground-color: var(--palette-neutral-900);
+  /* Hero Typography */
+  --text-hero-size: var(--typography-hero-font-size);
+  --font-weight-hero: var(--typography-hero-font-weight);
+  --leading-hero: var(--typography-hero-line-height);
+  --tracking-hero: var(--typography-hero-letter-spacing);
+
+  /* Title Typography */
+  --text-title-size: var(--typography-title-font-size);
+  --font-weight-title: var(--typography-title-font-weight);
+  --leading-title: var(--typography-title-line-height);
+  --tracking-title: var(--typography-title-letter-spacing);
+
+  /* Amount Typography */
+  --text-amount-lg-size: var(--typography-amount-lg-font-size);
+  --font-weight-amount-lg: var(--typography-amount-lg-font-weight);
+  --leading-amount-lg: var(--typography-amount-lg-line-height);
+  --tracking-amount-lg: var(--typography-amount-lg-letter-spacing);
+
+  /* Subtitle Typography */
+  --text-subtitle-font-size: var(--typography-subtitle-font-size);
+  --font-weight-subtitle: var(--typography-subtitle-font-weight);
+  --leading-subtitle: var(--typography-subtitle-line-height);
+  --tracking-subtitle: var(--typography-subtitle-letter-spacing);
+
+  /* Body Typography */
+  --text-body-size: var(--typography-body-font-size);
+  --font-weight-body: var(--typography-body-font-weight);
+  --leading-body: var(--typography-body-line-height);
+  --tracking-body: var(--typography-body-letter-spacing);
+
+  /* Row Typography */
+  --text-row-size: var(--typography-row-font-size);
+  --font-weight-row: var(--typography-row-font-weight);
+  --leading-row: var(--typography-row-line-height);
+  --tracking-row: var(--typography-row-letter-spacing);
+
+  /* Money Typography */
+  --text-money-size: var(--typography-money-font-size);
+  --font-weight-money: var(--typography-money-font-weight);
+  --leading-money: var(--typography-money-line-height);
+  --tracking-money: var(--typography-money-letter-spacing);
+
+  /* Meta Typography */
+  --text-meta-size: var(--typography-meta-font-size);
+  --font-weight-meta: var(--typography-meta-font-weight);
+  --leading-meta: var(--typography-meta-line-height);
+  --tracking-meta: var(--typography-meta-letter-spacing);
+
+  /* Label Typography */
+  --text-label-size: var(--typography-label-font-size);
+  --font-weight-label: var(--typography-label-font-weight);
+  --leading-label: var(--typography-label-line-height);
+  --tracking-label: var(--typography-label-letter-spacing);
+
+  /* Button Typography */
+  --text-button-size: var(--typography-button-font-size);
+  --font-weight-button: var(--typography-button-font-weight);
+  --leading-button: var(--typography-button-line-height);
+  --tracking-button: var(--typography-button-letter-spacing);
+
+  /* Tab Typography */
+  --text-tab-size: var(--typography-tab-font-size);
+  --font-weight-tab: var(--typography-tab-font-weight);
+  --leading-tab: var(--typography-tab-line-height);
+  --tracking-tab: var(--typography-tab-letter-spacing);
+
+  /* Delta Typography */
+  --text-subtitle-size: var(--typography-delta-font-size);
+  --text-delta-size: var(--typography-delta-font-size);
+  --font-weight-delta: var(--typography-delta-font-weight);
+  --leading-delta: var(--typography-delta-line-height);
+  --tracking-delta: var(--typography-delta-letter-spacing);
 }

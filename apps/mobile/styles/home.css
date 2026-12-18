@@ -118,4 +118,67 @@
   .dashboard-view-all-label {
     @apply text-sm font-extrabold text-muted-foreground;
   }
+
+  /* Account Card Styles */
+  .account-card {
+    @apply relative overflow-hidden p-4 rounded-xl h-[7.75rem] w-[16rem];
+    --account-card-base: var(--palette-oak-900);
+    --account-card-mid: var(--palette-oak-500);
+    --account-card-glow: var(--palette-lilac-500);
+    --account-card-highlight: var(--palette-amber-400);
+    background-color: var(--account-card-base);
+    background-image:
+      radial-gradient(ellipse 22% 76% at 103% 31%, var(--account-card-highlight) 0%, transparent 100%),
+      radial-gradient(ellipse 30% 100% at 89% 47%, var(--account-card-glow) 0%, transparent 100%),
+      linear-gradient(112deg, var(--account-card-base) 0%, var(--account-card-base) 14%, var(--account-card-mid) 100%);
+  }
+
+  .account-card-row {
+    @apply relative z-10 flex-row gap-2 h-[50%];
+  }
+
+  .account-card-glow {
+    @apply absolute rounded-full;
+    filter: blur(1rem);
+  }
+
+  .account-card-glow-purple {
+    @apply h-[13rem] w-[13rem];
+    right: -6.5rem;
+    top: -3rem;
+    background-color: var(--palette-lilac-500);
+    opacity: 0.9;
+  }
+
+  .account-card-glow-pink {
+    @apply h-[10rem] w-[10rem];
+    right: -4rem;
+    top: -1.25rem;
+    background-color: var(--palette-red-400);
+    opacity: 0.52;
+  }
+
+  .account-card-glow-gold {
+    @apply h-[7rem] w-[7rem];
+    right: -4rem;
+    top: -2rem;
+    background-color: var(--palette-amber-400);
+    opacity: 0.95;
+  }
+
+  .account-card-row:first-child {
+    @apply items-center;
+  }
+
+  .account-card-row:last-child {
+    @apply items-end;
+  }
+
+  .account-card-title {
+    @apply text-row-size color-palette-neutral-0;
+  }
+
+  .account-card-amount {
+    @apply text-amount-lg-size font-extrabold color-palette-neutral-0
+  }
 }
