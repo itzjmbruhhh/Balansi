@@ -9,6 +9,7 @@ import { useRouter } from "expo-router";
 import ExploreList from "@/src/components/dashboard/ExploreList";
 import MyAccounts from "@/src/components/dashboard/MyAccounts";
 import { formatDate } from "@/utils/date";
+import RecentTransactions from "@/src/components/dashboard/RecentTransactions";
 
 export default function Index() {
   const router = useRouter();
@@ -42,6 +43,7 @@ export default function Index() {
             <SummaryCard {...summaryCardProps} />
             <ExploreList />
             <MyAccounts />
+            <RecentTransactions />
           </>
         )}>
       </FlatList>
