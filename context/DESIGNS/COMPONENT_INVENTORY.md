@@ -5,7 +5,7 @@
 > **Source anatomy:** `DESIGNS/DESIGN.md` sections 4 and 6. Balansi names and content overrides are in `DESIGN.md`.
 > **Tags:** `[stated]` owner-approved (Phase 3). `[proposed]` draft.
 > **Out of scope:** partner-brand rows, notification bell, milestone illustrations, projection charts, invest range switch (1D / 1W / 1Y), gradients outside the current Dashboard Total Owned card.
-> **Implementation status:** the shared auth controls and initial tab bar exist. The Dashboard Total Owned summary card also renders fixture-based balance and monthly income/expense values; these are mock data, not a finance data flow. The other components below describe design targets unless explicitly labeled current; they are not evidence that the corresponding screens or finance flows are implemented.
+> **Implementation status:** the shared auth controls, initial tab bar, Dashboard Total Owned summary card, Explore cards, static My Accounts cards, and fixture-backed Recent Transactions list exist. The displayed financial content is mock data, not a finance data flow. Other components below describe design targets unless explicitly labeled current; they are not evidence that the corresponding screens or finance flows are implemented.
 
 Variants listed here are the ones the reference already defines, plus the Tier B additions in section 15. No extra visual styles.
 
@@ -183,7 +183,9 @@ The Dashboard Explore section renders four cards from `apps/mobile/constants/dat
 
 Pressed feedback darkens the card with a black overlay at 5% in light mode and 20% in dark mode. Each Pressable has a button role and title-based accessible name, but no action is wired yet. These cards are display placeholders, not implemented feature destinations.
 
-The reusable dashboard View All action accepts an Expo Router `href` and navigates to that destination. Its label and small forward arrow share the theme-aware muted foreground color; the action uses bold 14pt text and a minimum 44pt touch target. My Accounts uses it to open the Accounts tab. Recent Transactions can reuse it when that section is added. The heading keeps its existing typography; account rows and live account data are not implemented.
+The reusable dashboard View All action accepts an Expo Router `href` and navigates to that destination. Its label and small forward arrow share the theme-aware muted foreground color; the action uses bold 14pt text and a minimum 44pt touch target. My Accounts and Recent Transactions both use it to open the Accounts tab.
+
+The current My Accounts section renders two identical `AccountCard` components with the static label "Savings" and amount "P 73,000.20". These are presentation placeholders, not user accounts. The current Recent Transactions section renders the hard-coded actual-transaction fixture, sorted newest-first and grouped by month; its rows are also display-only and do not open transaction details.
 
 ## 19. Explicitly not components yet
 

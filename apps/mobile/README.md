@@ -2,7 +2,7 @@
 
 Balansi is a mobile-first personal finance tracker for Philippine pesos. This app uses Expo, React Native, TypeScript, Expo Router, NativeWind, and Clerk.
 
-The current app includes Clerk sign-in and sign-up flows and a signed-in tab shell. Dashboard figures use a hard-coded fixture, not live finance data. Categories, Accounts, and Add are placeholders; transaction entry and finance data access are not implemented.
+The current app includes Clerk sign-in and sign-up flows and a signed-in tab shell. Dashboard figures use a hard-coded fixture, not live finance data. The Dashboard also shows two static Savings account cards and a Recent Transactions list from the same fixture, sorted newest-first and grouped by month; these are mock content, not live user data. The My Accounts and Recent Transactions View All actions both open the Accounts placeholder. Categories, Accounts, and Add are placeholders; transaction entry and finance data access are not implemented.
 
 ## Get started
 
