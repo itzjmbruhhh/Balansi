@@ -3,7 +3,7 @@ import DashboardHeader from "../../components/dashboard/DashboardHeader";
 import SummaryCard from "../../components/dashboard/SummaryCard";
 import { getTimeGreeting } from "@/utils/greeting";
 import { getDashboardSummary } from "@/utils/dashboard";
-import { icons } from "@/constants/icons";
+import { FlatList } from "react-native";
 import { mockDashboardData } from "@/constants/mock";
 import { useRouter } from "expo-router";
 import ExploreList from "@/src/components/dashboard/ExploreList";
@@ -33,9 +33,18 @@ export default function Index() {
   return (
     <ScreenContainer className="bg-background">
       <DashboardHeader {...headerProps} />
-      <SummaryCard {...summaryCardProps} />
-      <ExploreList />
-      <MyAccounts />
+      <FlatList className="pt-4"
+        showsVerticalScrollIndicator={false}
+        data={[]}
+        contentContainerClassName="pb-25"
+        ListHeaderComponent={() => (
+          <>
+            <SummaryCard {...summaryCardProps} />
+            <ExploreList />
+            <MyAccounts />
+          </>
+        )}>
+      </FlatList>
     </ScreenContainer>
   );
 }
