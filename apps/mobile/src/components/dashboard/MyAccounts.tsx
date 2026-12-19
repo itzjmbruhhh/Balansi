@@ -5,7 +5,7 @@ import AccountCard from "../accounts/AccountCard";
 const MyAccounts = () => {
   return (
     <View className="dashboard-section-container">
-      <View className="my-accounts-header-row">
+      <View className="my-accounts-header-row mb-2">
         <Text className="dashboard-section-header">My Accounts</Text>
         <ViewAllButton href="/(tabs)/Accounts" />
       </View>
