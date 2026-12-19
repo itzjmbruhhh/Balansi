@@ -16,7 +16,7 @@ const AccountCard = () => {
         <Text className="account-card-title">Savings</Text>
       </View>
       <View className="account-card-row">
-        <Text className="account-card-amount">P 73,000.20</Text>
+        <Text className="account-card-amount">₱ 73,000.20</Text>
       </View>
     </View>
   )

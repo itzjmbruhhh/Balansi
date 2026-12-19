@@ -36,7 +36,7 @@ function RecentTransactionRow({
         </Text>
       </View>
       <Text className={`recent-transaction-amount ${isIncome ? "recent-transaction-amount-income" : "recent-transaction-amount-expense"}`}>
-        {formatPeso(amountMinor)}
+        {isIncome ? "+ " : "− "}{formatPeso(amountMinor)}
       </Text>
     </View>
   );
