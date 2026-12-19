@@ -7,7 +7,7 @@ export type TransactionListSource = {
 };
 
 export type TransactionListItem =
-  | { kind: "date"; id: string; label: string }
+  | { kind: "month"; id: string; label: string }
   | {
       kind: "transaction";
       id: string;
@@ -19,8 +19,16 @@ export type TransactionListItem =
 
 export function formatTransactionDate(date: string) {
   return new Date(`${date}T00:00:00`).toLocaleDateString("en-PH", {
-    month: "short",
+    month: "long",
     day: "numeric",
+    year: "numeric",
+  });
+}
+
+function formatTransactionMonth(date: string) {
+  return new Date(`${date}T00:00:00`).toLocaleDateString("en-PH", {
+    month: "long",
+    year: "numeric",
   });
 }
 
@@ -32,7 +40,8 @@ export function toTransactionListItems(
   );
 
   return sortedTransactions.flatMap((transaction, index): TransactionListItem[] => {
-    const previousDate = sortedTransactions[index - 1]?.transaction_date;
+    const previousMonth = sortedTransactions[index - 1]?.transaction_date.slice(0, 7);
+    const month = transaction.transaction_date.slice(0, 7);
     const row: TransactionListItem = {
       kind: "transaction",
       id: transaction.id,
@@ -44,13 +53,13 @@ export function toTransactionListItems(
       date: transaction.transaction_date,
     };
 
-    return previousDate === transaction.transaction_date
+    return previousMonth === month
       ? [row]
       : [
           {
-            kind: "date",
-            id: `date-${transaction.transaction_date}`,
-            label: formatTransactionDate(transaction.transaction_date),
+            kind: "month",
+            id: `month-${month}`,
+            label: formatTransactionMonth(transaction.transaction_date),
           },
           row,
         ];

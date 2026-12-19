@@ -99,6 +99,82 @@
     @apply text-foreground text-title-size font-[800] mb-2;
   }
 
+  /* Recent Transactions */
+  .recent-transactions-list {
+    @apply overflow-hidden rounded-2xl border border-border bg-surface;
+  }
+
+  .recent-transactions-month-header {
+    @apply border-b border-border bg-surface-secondary px-3 py-2 text-label-size leading-label font-[700] text-muted-foreground;
+  }
+
+  .recent-transaction-row {
+    @apply flex-row items-center gap-3 border-b border-border px-3 py-3.5;
+  }
+
+  .recent-transaction-row:last-child {
+    @apply border-b-0;
+  }
+
+  .recent-transaction-icon {
+    @apply size-14 shrink-0 items-center justify-center rounded-2xl;
+  }
+
+  .recent-transaction-icon-income {
+    @apply bg-palette-green-50;
+  }
+
+  .recent-transaction-icon-expense {
+    @apply bg-palette-oak-50;
+  }
+
+  .recent-transaction-icon-label {
+    @apply text-foreground text-xl font-bold;
+  }
+
+  .recent-transaction-copy {
+    @apply min-w-0 flex-1;
+  }
+
+  .recent-transaction-title {
+    @apply text-row-size leading-row text-foreground font-[800];
+  }
+
+  .recent-transaction-date {
+    @apply mt-1 text-meta-size leading-meta text-muted-foreground;
+  }
+
+  .recent-transaction-amount {
+    @apply max-w-[42%] shrink-0 text-right text-money-size leading-money font-[800];
+  }
+
+  .recent-transaction-amount-income {
+    @apply text-palette-green-700;
+  }
+
+  .recent-transaction-amount-expense {
+    @apply text-palette-red-700;
+  }
+
+  .recent-transactions-empty {
+    @apply px-3 py-4 text-body-size leading-body text-muted-foreground;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .recent-transaction-icon-income,
+    .recent-transaction-icon-expense {
+      @apply bg-palette-night-700;
+    }
+
+    .recent-transaction-amount-income {
+      @apply text-palette-green-400;
+    }
+
+    .recent-transaction-amount-expense {
+      @apply text-palette-red-400;
+    }
+  }
+
   /* Explore List Styles */
 
 
