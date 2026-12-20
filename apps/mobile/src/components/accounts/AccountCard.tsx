@@ -4,9 +4,6 @@ import Svg, { Path, Rect } from 'react-native-svg'
 const AccountCard = () => {
   return (
     <View className="account-card">
-      <View pointerEvents="none" className="account-card-glow account-card-glow-purple" />
-      <View pointerEvents="none" className="account-card-glow account-card-glow-pink" />
-      <View pointerEvents="none" className="account-card-glow account-card-glow-gold" />
       <View className="account-card-row">
         <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
           <Path d="M4 6.5h14a2 2 0 0 1 2 2v10H6a3 3 0 0 1-3-3v-10a2 2 0 0 1 2-2h13" stroke="white" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
