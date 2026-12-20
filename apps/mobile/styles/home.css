@@ -164,7 +164,7 @@
 
   /* My Accounts Styles */
   .my-accounts-header-row {
-    @apply flex-row items-center;
+    @apply flex-row items-center min-h-11;
   }
 
   .my-accounts-header-row .dashboard-section-header {
@@ -177,6 +177,26 @@
 
   .dashboard-view-all-label {
     @apply text-sm font-extrabold text-muted-foreground;
+  }
+
+  .account-empty-state {
+    @apply flex-row items-center gap-3 h-[7.75rem] w-full rounded-2xl border border-palette-neutral-200 bg-surface px-3;
+  }
+
+  .account-empty-icon-wrap {
+    @apply size-12 shrink-0 items-center justify-center rounded-xl bg-palette-oak-50;
+  }
+
+  .account-empty-copy {
+    @apply min-w-0 flex-1 gap-1;
+  }
+
+  .account-empty-title {
+    @apply text-row-size leading-row font-[800] text-foreground;
+  }
+
+  .account-empty-description {
+    @apply text-meta-size leading-meta font-[600] text-muted-foreground;
   }
 
   /* Account Card Styles */
@@ -215,5 +235,15 @@
 
   .account-card-amount {
     @apply text-amount-lg-size font-extrabold color-palette-neutral-0
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .account-empty-state {
+      @apply border-palette-night-700;
+    }
+
+    .account-empty-icon-wrap {
+      @apply bg-palette-night-700;
+    }
   }
 }

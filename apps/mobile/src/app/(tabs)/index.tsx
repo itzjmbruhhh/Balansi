@@ -4,7 +4,7 @@ import SummaryCard from "../../components/dashboard/SummaryCard";
 import { getTimeGreeting } from "@/utils/greeting";
 import { getDashboardSummary } from "@/utils/dashboard";
 import { FlatList } from "react-native";
-import { mockDashboardData } from "@/constants/mockFilled";
+import { mockDashboardData } from "@/constants/mockEmpty";
 import { useRouter } from "expo-router";
 import ExploreList from "@/src/components/dashboard/ExploreList";
 import MyAccounts from "@/src/components/dashboard/MyAccounts";

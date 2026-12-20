@@ -57,7 +57,12 @@ export default function SummaryCard({
           onPress={onPressAccounts}
         >
           <View className="translate-x-2">
-            <ArrowForwardIcon width={20} height={20} accessible={false} />
+            <ArrowForwardIcon
+              width={20}
+              height={20}
+              color="#F1ECF7"
+              accessible={false}
+            />
           </View>
         </Pressable>
       </View>
