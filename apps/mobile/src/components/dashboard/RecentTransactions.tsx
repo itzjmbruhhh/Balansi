@@ -1,6 +1,6 @@
 import React from "react";
 import { Text, View } from "react-native";
-import { mockDashboardData } from "../../../constants/mock";
+import { mockDashboardData } from "../../../constants/mockEmpty";
 import RecentTransactionsList from "./RecentTransactionsList";
 import ViewAllButton from "./ViewAllButton";
 
