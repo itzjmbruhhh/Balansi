@@ -1,5 +1,8 @@
 import React from "react";
 import { FlatList, Text, View } from "react-native";
+import { useColorScheme } from "nativewind";
+import clsx from "clsx";
+import { icons } from "@/constants/icons";
 import { formatPeso } from "../../../utils/dashboard";
 import {
   formatTransactionDate,
@@ -36,7 +39,7 @@ function RecentTransactionRow({
         </Text>
       </View>
       <Text className={`recent-transaction-amount ${isIncome ? "recent-transaction-amount-income" : "recent-transaction-amount-expense"}`}>
-        {formatPeso(amountMinor)}
+        {isIncome ? "+ " : "− "}{formatPeso(amountMinor)}
       </Text>
     </View>
   );
@@ -48,15 +51,39 @@ export default function RecentTransactionsList({
   transactions: readonly TransactionListSource[];
 }) {
   const listItems = toTransactionListItems(transactions);
+  const isEmpty = listItems.length === 0;
+  const { colorScheme } = useColorScheme();
+  const iconColor = colorScheme === "dark" ? "#c8aedf" : "#5a2b82";
+  const ReceiptIcon = icons.receiptOutlined;
 
   return (
-    <View className="recent-transactions-list">
+    <View
+      className={clsx(
+        "recent-transactions-list",
+        isEmpty && "recent-transactions-list-empty",
+      )}
+    >
       <FlatList
         data={listItems}
         keyExtractor={(item) => item.id}
         scrollEnabled={false}
         ListEmptyComponent={
-          <Text className="recent-transactions-empty">No transactions yet.</Text>
+          <View className="recent-transactions-empty-state">
+            <View className="recent-transactions-empty-icon-wrap">
+              <ReceiptIcon
+                width={30}
+                height={30}
+                color={iconColor}
+                accessible={false}
+              />
+            </View>
+            <Text className="recent-transactions-empty-title">
+              No transactions yet
+            </Text>
+            <Text className="recent-transactions-empty-description">
+              Add your first income or expense to start tracking your money.
+            </Text>
+          </View>
         }
         renderItem={({ item }) =>
           item.kind === "month" ? (

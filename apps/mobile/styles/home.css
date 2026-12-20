@@ -22,8 +22,8 @@
     background-image: linear-gradient(
       145deg,
       var(--palette-oak-bright) 0%,
-      var(--palette-oak-300) 35%,
-      var(--palette-oak-500) 55%,
+      var(--palette-oak-300) 55%,
+      var(--palette-oak-500) 85%,
       var(--palette-oak-600) 100%,
     );
   }
@@ -38,22 +38,6 @@
 
   .home-summary-card-value {
     @apply text-hero-size font-nunito font-[900] tracking-wider text-palette-oak-50;
-  }
-
-  .home-summary-card-orb {
-    @apply absolute size-[10rem] rounded-full;
-    right: -4rem;
-    bottom: -4.5rem;
-    background-color: var(--palette-oak-bright);
-    opacity: 0.25;
-  }
-
-  .home-summary-card-orb-2 {
-    @apply absolute size-[4rem] rounded-full;
-    left: 3.5rem;
-    top: 3rem;
-    background-color: var(--palette-lilac-500);
-    opacity: 0.35;
   }
 
   .summary-income-expenses-container {
@@ -102,6 +86,26 @@
   /* Recent Transactions */
   .recent-transactions-list {
     @apply overflow-hidden rounded-2xl border border-border bg-surface;
+  }
+
+  .recent-transactions-list-empty {
+    @apply border-palette-neutral-200;
+  }
+
+  .recent-transactions-empty-state {
+    @apply min-h-[17.75rem] flex-col items-center justify-center gap-3 px-6 py-6 text-center;
+  }
+
+  .recent-transactions-empty-icon-wrap {
+    @apply size-16 items-center justify-center rounded-2xl bg-palette-oak-50;
+  }
+
+  .recent-transactions-empty-title {
+    @apply text-subtitle-size leading-subtitle font-[900] text-foreground;
+  }
+
+  .recent-transactions-empty-description {
+    @apply max-w-[20rem] text-body-size leading-body text-muted-foreground text-center;
   }
 
   .recent-transactions-month-header {
@@ -156,11 +160,15 @@
     @apply text-palette-red-700;
   }
 
-  .recent-transactions-empty {
-    @apply px-3 py-4 text-body-size leading-body text-muted-foreground;
-  }
-
   @media (prefers-color-scheme: dark) {
+    .recent-transactions-list-empty {
+      @apply border-palette-night-700;
+    }
+
+    .recent-transactions-empty-icon-wrap {
+      @apply bg-palette-night-700;
+    }
+
     .recent-transaction-icon-income,
     .recent-transaction-icon-expense {
       @apply bg-palette-night-700;
@@ -180,7 +188,7 @@
 
   /* My Accounts Styles */
   .my-accounts-header-row {
-    @apply flex-row items-center;
+    @apply flex-row items-center min-h-11;
   }
 
   .my-accounts-header-row .dashboard-section-header {
@@ -195,51 +203,46 @@
     @apply text-sm font-extrabold text-muted-foreground;
   }
 
+  .account-empty-state {
+    @apply flex-row items-center gap-3 h-[7.75rem] w-full rounded-2xl border border-palette-neutral-200 bg-surface px-3;
+  }
+
+  .account-empty-icon-wrap {
+    @apply size-12 shrink-0 items-center justify-center rounded-xl bg-palette-oak-50;
+  }
+
+  .account-empty-copy {
+    @apply min-w-0 flex-1 gap-1;
+  }
+
+  .account-empty-title {
+    @apply text-row-size leading-row font-[800] text-foreground;
+  }
+
+  .account-empty-description {
+    @apply text-meta-size leading-meta font-[600] text-muted-foreground;
+  }
+
   /* Account Card Styles */
   .account-card {
     @apply relative overflow-hidden p-4 rounded-xl h-[7.75rem] w-[16rem];
-    --account-card-base: var(--palette-oak-900);
-    --account-card-mid: var(--palette-oak-500);
-    --account-card-glow: var(--palette-lilac-500);
-    --account-card-highlight: var(--palette-amber-400);
+    --account-card-base: #c84f00;
+    --account-card-mid: #ea5f00;
+    --account-card-highlight: #ff954d;
+    --account-card-wave: #4d91c6;
     background-color: var(--account-card-base);
     background-image:
-      radial-gradient(ellipse 22% 76% at 103% 31%, var(--account-card-highlight) 0%, transparent 100%),
-      radial-gradient(ellipse 30% 100% at 89% 47%, var(--account-card-glow) 0%, transparent 100%),
-      linear-gradient(112deg, var(--account-card-base) 0%, var(--account-card-base) 14%, var(--account-card-mid) 100%);
+      linear-gradient(
+        145deg,
+        var(--account-card-highlight) 0%,
+        var(--account-card-mid) 55%,
+        var(--account-card-base) 85%,
+        #a94200 100%
+      );
   }
 
   .account-card-row {
     @apply relative z-10 flex-row gap-2 h-[50%];
-  }
-
-  .account-card-glow {
-    @apply absolute rounded-full;
-    filter: blur(1rem);
-  }
-
-  .account-card-glow-purple {
-    @apply h-[13rem] w-[13rem];
-    right: -6.5rem;
-    top: -3rem;
-    background-color: var(--palette-lilac-500);
-    opacity: 0.9;
-  }
-
-  .account-card-glow-pink {
-    @apply h-[10rem] w-[10rem];
-    right: -4rem;
-    top: -1.25rem;
-    background-color: var(--palette-red-400);
-    opacity: 0.52;
-  }
-
-  .account-card-glow-gold {
-    @apply h-[7rem] w-[7rem];
-    right: -4rem;
-    top: -2rem;
-    background-color: var(--palette-amber-400);
-    opacity: 0.95;
   }
 
   .account-card-row:first-child {
@@ -256,5 +259,15 @@
 
   .account-card-amount {
     @apply text-amount-lg-size font-extrabold color-palette-neutral-0
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .account-empty-state {
+      @apply border-palette-night-700;
+    }
+
+    .account-empty-icon-wrap {
+      @apply bg-palette-night-700;
+    }
   }
 }

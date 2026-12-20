@@ -44,10 +44,6 @@ export default function SummaryCard({
 
   return (
     <View className="home-summary-card">
-      <View pointerEvents="none" className="home-summary-card-orb">
-        <View pointerEvents="none" className="home-summary-card-orb-2" />
-      </View>
-
       <View className="flex-row items-center mb-1">
         <View className="flex-row items-center gap-2">
           <PiggyBankIcon width={20} height={20} accessible={false} />
@@ -61,7 +57,12 @@ export default function SummaryCard({
           onPress={onPressAccounts}
         >
           <View className="translate-x-2">
-            <ArrowForwardIcon width={20} height={20} accessible={false} />
+            <ArrowForwardIcon
+              width={20}
+              height={20}
+              color="#F1ECF7"
+              accessible={false}
+            />
           </View>
         </Pressable>
       </View>

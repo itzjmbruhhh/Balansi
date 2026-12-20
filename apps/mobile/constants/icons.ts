@@ -16,6 +16,7 @@ import insightsOutlined from '@/assets/icons/outlined/arrow-trend-up-outlined.sv
 import goalsOutlined from '@/assets/icons/outlined/list-check-solid-outlined.svg';
 import subscriptionsOutlined from '@/assets/icons/outlined/credit-card-outlined.svg';
 import AIOutlined from '@/assets/icons/outlined/question-solid-outlined.svg';
+import receiptOutlined from '@/assets/icons/outlined/receipt-outlined.svg';
 
 export const icons = {
   homeFilled,
@@ -35,7 +36,8 @@ export const icons = {
   insightsOutlined,
   goalsOutlined,
   subscriptionsOutlined,
-  AIOutlined
+  AIOutlined,
+  receiptOutlined,
 } as const;
 
 export type IconKey = keyof typeof icons;
