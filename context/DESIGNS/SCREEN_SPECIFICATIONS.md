@@ -1,6 +1,6 @@
 # Balansi: Screen Specifications
 
-> **Scope:** sign-in and sign-up, dashboard, the analytics figures on that dashboard, the add-transaction sheet (Tier A, fully specified), and the Categories, Category detail, Accounts, and Profile screens (Tier B, low fidelity). Sign-in/sign-up are implemented. The Dashboard shows a fixture-based summary but has no live finance data; Categories, Accounts, and Add remain placeholders. Apart from auth, current navigation, and explicitly noted implementation details, these specs are product direction.
+> **Scope:** sign-in and sign-up, dashboard, the analytics figures on that dashboard, the add-transaction sheet (Tier A, fully specified), and the Categories, Category detail, Accounts, and Profile screens (Tier B, low fidelity). Sign-in/sign-up are implemented. The Dashboard shows a fixture-based summary, static account cards, and fixture-backed Recent Transactions list, but has no live finance data; Categories, Accounts, and Add remain placeholders. Apart from auth, current navigation, and explicitly noted implementation details, these specs are product direction.
 > **Tokens:** `DESIGN_TOKENS.md`. **Parts:** `COMPONENT_INVENTORY.md`. **Direction:** `DESIGN_BRIEF.md`.
 > **Tags:** `[stated]` from `PRD.md` or approved by the owner in Phase 3. `[proposed]` my draft, not yet approved.
 > **Out of scope:** debts, AI, recurring transactions, transfers, and currency conversion. Yearly reports and reversible transaction removal are in MVP scope; their detailed screen designs remain to be specified.

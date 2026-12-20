@@ -45,6 +45,7 @@
 │       │   ├── date.ts              # Day.js-based date display formats
 │       │   ├── dashboard.ts         # Dashboard totals and peso formatting
 │       │   ├── greeting.ts          # Time-based dashboard greeting
+│       │   ├── transactions.ts      # Date formatting and month-grouped transaction list items
 │       │   └── supabase.ts          # Current Supabase client setup
 │       └── src/
 │           ├── app/
@@ -52,8 +53,9 @@
 │           │   ├── (auth)/         # Custom sign-in and sign-up screens
 │           │   └── (tabs)/         # Dashboard (index.tsx), Categories, Accounts, Settings, Add, and tab layout
 │           ├── components/
+│           │   ├── accounts/       # Static dashboard account card
 │           │   ├── auth/           # Shared custom auth UI and validation
-│           │   ├── dashboard/      # Dashboard header, summary, Explore cards/list, and My Accounts heading
+│           │   ├── dashboard/      # Dashboard header, summary, Explore, My Accounts, Recent Transactions
 │           │   ├── layout/         # Shared screen container
 │           │   └── navigation/     # Tab bar controls
 │           └── theme/              # Appearance hook
