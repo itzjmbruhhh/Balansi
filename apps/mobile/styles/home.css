@@ -22,8 +22,8 @@
     background-image: linear-gradient(
       145deg,
       var(--palette-oak-bright) 0%,
-      var(--palette-oak-300) 35%,
-      var(--palette-oak-500) 55%,
+      var(--palette-oak-300) 55%,
+      var(--palette-oak-500) 85%,
       var(--palette-oak-600) 100%,
     );
   }
@@ -38,22 +38,6 @@
 
   .home-summary-card-value {
     @apply text-hero-size font-nunito font-[900] tracking-wider text-palette-oak-50;
-  }
-
-  .home-summary-card-orb {
-    @apply absolute size-[10rem] rounded-full;
-    right: -4rem;
-    bottom: -4.5rem;
-    background-color: var(--palette-oak-bright);
-    opacity: 0.25;
-  }
-
-  .home-summary-card-orb-2 {
-    @apply absolute size-[4rem] rounded-full;
-    left: 3.5rem;
-    top: 3rem;
-    background-color: var(--palette-lilac-500);
-    opacity: 0.35;
   }
 
   .summary-income-expenses-container {
