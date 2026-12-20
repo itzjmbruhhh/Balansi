@@ -183,7 +183,7 @@ The Dashboard Explore section renders four cards from `apps/mobile/constants/dat
 
 Pressed feedback darkens the card with a black overlay at 5% in light mode and 20% in dark mode. Each Pressable has a button role and title-based accessible name, but no action is wired yet. These cards are display placeholders, not implemented feature destinations.
 
-The reusable dashboard View All action accepts an Expo Router `href` and navigates to that destination. Its label and small forward arrow share the theme-aware muted foreground color; the action uses bold 14pt text and a minimum 44pt touch target. My Accounts uses it to open the Accounts tab. Recent Transactions can reuse it when that section is added. The heading keeps its existing typography; account rows and live account data are not implemented.
+The reusable dashboard View All action accepts an Expo Router `href` and navigates to that destination. Its label and small forward arrow share the theme-aware muted foreground color; the action uses bold 14pt text and a minimum 44pt touch target. My Accounts uses it to open the Accounts tab, and Recent Transactions shows it only when transaction rows exist. With no transactions, Recent Transactions uses a centered, bordered surface with the receipt icon, "No transactions yet" title, and one-line guidance. Its icon uses the same Oak-on-Oak-50 light treatment and Oak-200-on-night-700 dark treatment as the My Accounts empty state; there is no action button inside the card.
 
 ## 19. Explicitly not components yet
 

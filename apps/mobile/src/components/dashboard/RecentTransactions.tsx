@@ -13,7 +13,9 @@ const RecentTransactions = ({
     <View className="dashboard-section-container">
       <View className="my-accounts-header-row mb-2">
         <Text className="dashboard-section-header">Recent Transactions</Text>
-        <ViewAllButton href="/(tabs)/Accounts" />
+        {transactions.length > 0 && (
+          <ViewAllButton href="/(tabs)/Accounts" />
+        )}
       </View>
       <RecentTransactionsList transactions={transactions} />
     </View>

@@ -88,6 +88,26 @@
     @apply overflow-hidden rounded-2xl border border-border bg-surface;
   }
 
+  .recent-transactions-list-empty {
+    @apply border-palette-neutral-200;
+  }
+
+  .recent-transactions-empty-state {
+    @apply min-h-[17.75rem] flex-col items-center justify-center gap-3 px-6 py-6 text-center;
+  }
+
+  .recent-transactions-empty-icon-wrap {
+    @apply size-16 items-center justify-center rounded-2xl bg-palette-oak-50;
+  }
+
+  .recent-transactions-empty-title {
+    @apply text-subtitle-size leading-subtitle font-[900] text-foreground;
+  }
+
+  .recent-transactions-empty-description {
+    @apply max-w-[20rem] text-body-size leading-body text-muted-foreground text-center;
+  }
+
   .recent-transactions-month-header {
     @apply border-b border-border bg-surface-secondary px-3 py-2 text-label-size leading-label font-[700] text-muted-foreground;
   }
@@ -140,11 +160,15 @@
     @apply text-palette-red-700;
   }
 
-  .recent-transactions-empty {
-    @apply px-3 py-4 text-body-size leading-body text-muted-foreground;
-  }
-
   @media (prefers-color-scheme: dark) {
+    .recent-transactions-list-empty {
+      @apply border-palette-night-700;
+    }
+
+    .recent-transactions-empty-icon-wrap {
+      @apply bg-palette-night-700;
+    }
+
     .recent-transaction-icon-income,
     .recent-transaction-icon-expense {
       @apply bg-palette-night-700;
