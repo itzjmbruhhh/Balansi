@@ -4,7 +4,7 @@ import SummaryCard from "../../components/dashboard/SummaryCard";
 import { getTimeGreeting } from "@/utils/greeting";
 import { getDashboardSummary } from "@/utils/dashboard";
 import { FlatList } from "react-native";
-import { mockDashboardData } from "@/constants/mockEmpty";
+import { mockDashboardData } from "@/constants/mockFilled";
 import { useRouter } from "expo-router";
 import ExploreList from "@/src/components/dashboard/ExploreList";
 import MyAccounts from "@/src/components/dashboard/MyAccounts";
@@ -42,8 +42,8 @@ export default function Index() {
           <>
             <SummaryCard {...summaryCardProps} />
             <ExploreList />
-            <MyAccounts />
-            <RecentTransactions />
+            <MyAccounts accounts={mockDashboardData.accounts} />
+            <RecentTransactions transactions={mockDashboardData.actual_transactions} />
           </>
         )}>
       </FlatList>

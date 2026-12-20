@@ -2,7 +2,13 @@ import { ScrollView, View, Text } from "react-native";
 import ViewAllButton from "./ViewAllButton";
 import AccountCard from "../accounts/AccountCard";
 
-const MyAccounts = () => {
+type DashboardAccount = {
+  id: string;
+  name: string;
+  balance_minor: number;
+};
+
+const MyAccounts = ({ accounts }: { accounts: readonly DashboardAccount[] }) => {
   return (
     <View className="dashboard-section-container">
       <View className="my-accounts-header-row mb-2">
@@ -14,8 +20,9 @@ const MyAccounts = () => {
         showsHorizontalScrollIndicator={false}
         contentContainerClassName="flex-row gap-4"
       >
-        <AccountCard />
-        <AccountCard />
+        {accounts.map((account) => (
+          <AccountCard key={account.id} account={account} />
+        ))}
       </ScrollView>
     </View>
   );

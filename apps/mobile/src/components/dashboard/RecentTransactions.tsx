@@ -1,17 +1,21 @@
 import React from "react";
 import { Text, View } from "react-native";
-import { mockDashboardData } from "../../../constants/mockEmpty";
 import RecentTransactionsList from "./RecentTransactionsList";
+import type { TransactionListSource } from "../../../utils/transactions";
 import ViewAllButton from "./ViewAllButton";
 
-const RecentTransactions = () => {
+const RecentTransactions = ({
+  transactions,
+}: {
+  transactions: readonly TransactionListSource[];
+}) => {
   return (
     <View className="dashboard-section-container">
       <View className="my-accounts-header-row mb-2">
         <Text className="dashboard-section-header">Recent Transactions</Text>
         <ViewAllButton href="/(tabs)/Accounts" />
       </View>
-      <RecentTransactionsList transactions={mockDashboardData.actual_transactions} />
+      <RecentTransactionsList transactions={transactions} />
     </View>
   );
 };
