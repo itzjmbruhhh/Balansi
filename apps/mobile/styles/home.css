@@ -101,7 +101,7 @@
   }
 
   .recent-transactions-empty-title {
-    @apply text-subtitle-size leading-subtitle font-[900] text-foreground;
+    @apply text-title-size leading-title font-[900] text-foreground;
   }
 
   .recent-transactions-empty-description {
