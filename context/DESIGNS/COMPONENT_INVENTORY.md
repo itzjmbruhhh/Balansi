@@ -1,6 +1,6 @@
 # Balansi: Component Inventory
 
-> **Scope:** parts used by sign-in chrome, the dashboard, the analytics figures, the add-transaction sheet, and the Tier B screens (Categories, Category detail, Accounts, Profile) at low fidelity.
+> **Scope:** parts used by sign-in chrome, the dashboard, the analytics figures, the add-transaction sheet, and the Tier B screens (Plans, Category detail, Accounts, Profile) at low fidelity.
 > **Look:** `DESIGN_TOKENS.md`. **Where they sit:** `SCREEN_SPECIFICATIONS.md`.
 > **Source anatomy:** `DESIGNS/DESIGN.md` sections 4 and 6. Balansi names and content overrides are in `DESIGN.md`.
 > **Tags:** `[stated]` owner-approved (Phase 3). `[proposed]` draft.
@@ -106,13 +106,13 @@ Variants: normal, highlighted (row fill `surface-pressed`).
 
 ## 11. Category row
 
-List of this month's expense totals, on the dashboard and on the Categories screen.
+List of this month's expense totals, on the dashboard and on the Plans screen.
 
 Height about 62pt. Inset 22pt. Name `type-row`. Actual total `type-money`, `text-primary`, trailing. Expected total, when present, `type-meta`, `text-secondary`, under the name. Under that, the share bar (section 15).
 
 No leading color chip. `[stated]` Divider `border-row`. No shadow.
 
-On the dashboard the row is not pressable. On the Categories tab it opens Category detail.
+On the dashboard the row is not pressable. On the Plans tab it opens Category detail.
 
 ## 12. Transaction row
 
@@ -142,7 +142,7 @@ In-sheet pane: the category and subcategory picker slides in inside the same she
 
 Active: filled icon and label in `action-text`. Inactive: `text-tertiary`. No pill behind the active item.
 
-Current destinations: Dashboard (`index`, tab label "Home"), Categories (tab label "Category"), Accounts, and Settings. Profile is the planned product destination; the Settings route currently owns theme controls and sign out.
+Current destinations: Dashboard (`index`, tab label "Home"), Plans (tab label "Plans"), Accounts, and Settings. Profile is the planned product destination; the Settings route currently owns theme controls and sign out.
 
 Add action: 70pt circular primary button raised at the center of the tab bar with a fixed dark plus icon and a theme-aware surface outline. It opens the Add transaction route. `[implemented]`
 

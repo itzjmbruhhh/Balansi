@@ -2,7 +2,7 @@ import { icons } from './icons';
 
 export const tabs = [
   { name: 'index', title: 'Home', icon: icons.homeOutlined, activeIcon: icons.homeFilled },
-  { name: 'Categories', title: 'Category', icon: icons.categoryOutlined, activeIcon: icons.categoryFilled },
+  { name: 'Plans', title: 'Plans', icon: icons.assignmentOutlined, activeIcon: icons.assignmentFilled },
   { name: 'Accounts', title: 'Accounts', icon: icons.walletOutlined, activeIcon: icons.walletFilled },
   { name: 'Settings', title: 'Settings', icon: icons.settingsOutlined, activeIcon: icons.settingsFilled }
 ]

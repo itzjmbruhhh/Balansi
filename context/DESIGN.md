@@ -2,7 +2,7 @@
 
 > **Purpose:** explain how the generated design documents in `DESIGNS/` relate to the product direction, what changed during adaptation, and which decisions remain open.
 > **Authority:** `PRD.md` and `RULES.md` define product behavior and implementation constraints. The documents in `DESIGNS/` are working design specifications, not replacements for them. Once implemented, `apps/mobile/global.css` is authoritative for token values.
-> **Implementation status:** the auth screens and initial tab shell exist. The Dashboard tab is `apps/mobile/src/app/(tabs)/index.tsx`; it renders a time-based greeting, current-month label, and a summary card calculated from `apps/mobile/constants/mockEmpty.ts`, which supplies no accounts or transactions, so the current totals are zero. `apps/mobile/constants/mockFilled.ts` contains sample records but is not used by the route. The Dashboard also renders static Explore cards for Insights, Subscriptions, Goals, and Ask AI, with no destinations wired. My Accounts currently shows its first-account empty state and hides View All; its action opens the Accounts placeholder. Recent Transactions currently shows its empty state. The app has no live finance data access or transaction flow. Categories, Accounts, and Add remain placeholders. Treat the proposed analytics and finance specifications as design direction, not current behavior.
+> **Implementation status:** the auth screens and initial tab shell exist. The Dashboard tab is `apps/mobile/src/app/(tabs)/index.tsx`; it renders a time-based greeting, current-month label, and a summary card calculated from `apps/mobile/constants/mockEmpty.ts`, which supplies no accounts or transactions, so the current totals are zero. `apps/mobile/constants/mockFilled.ts` contains sample records but is not used by the route. The Dashboard also renders static Explore cards for Insights, Subscriptions, Goals, and Ask AI, with no destinations wired. My Accounts currently shows its first-account empty state and hides View All; its action opens the Accounts placeholder. Recent Transactions currently shows its empty state. The app has no live finance data access or transaction flow. Plans, Accounts, and Add remain placeholders. Treat the proposed analytics and finance specifications as design direction, not current behavior.
 
 ## Document map
 
@@ -31,13 +31,13 @@ The mapping changes the meaning of the reference components. These are product d
 - The allocation donut represents account balances by purpose, rather than investment holdings.
 - The proposed monthly summary card uses a solid Oak fill to compare actual and expected expenses for the selected month.
 - The large amount entry and bottom-sheet pattern support adding a transaction.
-- Navigation uses Dashboard, Categories, Accounts, and Profile tabs, plus a floating Add pill.
+- Navigation uses Dashboard, Plans, Accounts, and Profile tabs, plus a floating Add pill.
 
 Acorns-specific names, investing language, `$` amounts, growth illustrations, and partner cashback content do not carry into Balansi. Use pesos. On the dashboard summary card, income is green with an upward arrow and expenses are red with a downward arrow. Elsewhere expenses use the normal text color; green marks positive amounts and red marks a negative monthly leftover.
 
 ## Product context and boundaries
 
-The design scope is email sign-in and account creation with a required username at sign-up, the dashboard (including analytics figures), and the add-transaction sheet, plus low-fidelity blueprints for Categories, Category detail, Accounts, and Profile so every tab has a destination. Analytics is part of the dashboard, not a separate destination. Yearly views, debts, and AI screens are not specified. The product tracks real spending and balances; it does not forecast, scan receipts, or convert currency.
+The design scope is email sign-in and account creation with a required username at sign-up, the dashboard (including analytics figures), and the add-transaction sheet, plus low-fidelity blueprints for Plans, Category detail, Accounts, and Profile so every tab has a destination. Analytics is part of the dashboard, not a separate destination. Yearly views, debts, and AI screens are not specified. The product tracks real spending and balances; it does not forecast, scan receipts, or convert currency.
 
 The figures have distinct meanings and scopes. Total owned and the purpose donut come from account balances and show the current state, so they do not change with the month. Left over, the summary card, and category totals follow the selected month. Left over uses actual income and expenses only. Do not turn these into investment or projection metrics.
 
@@ -47,8 +47,8 @@ The figures have distinct meanings and scopes. Total owned and the purpose donut
 |---|---|
 | Dashboard structure | Split into "Now" (total owned, donut, legend) and "This month" (month control, left over, summary card, category list) |
 | Hero | Total owned, with a "Balances as of [date]" line |
-| Tier B screens | Categories, Category detail, Accounts, Profile get low-fidelity blueprints |
-| Add entry point | A floating primary pill, visible on Dashboard, Categories, and Category detail |
+| Tier B screens | Plans, Category detail, Accounts, Profile get low-fidelity blueprints |
+| Add entry point | A floating primary pill, visible on Dashboard, Plans, and Category detail |
 | Purpose colors | Savings Oak, Emergency fund Teal, Necessities Gold, Guilt-free Lilac, Investments Green |
 | Category rows | A share bar replaces colored chips |
 | Closing a filled sheet | System alert "Discard this entry?" |

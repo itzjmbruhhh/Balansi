@@ -86,7 +86,7 @@ const TabsLayout = () => {
             ),
           }}
         />,
-        ...(tab.name === "Categories"
+        ...(tab.name === "Plans"
           ? [
               <Tabs.Screen
                 key="Add"
