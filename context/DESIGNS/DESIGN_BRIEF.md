@@ -34,7 +34,7 @@ Dials: ENERGY 2 / RHYTHM 2 / MOTION 2. Motion is a donut sweep on load and a num
 | Purple gradient card | This month: actual against expected, as a solid Oak card |
 | Partner cashback rows | Transaction rows on Category detail. Income uses green and a "+" |
 | Centered amount entry | Add-transaction amount |
-| Bottom tabs, green when active | Dashboard, Categories, Accounts, Profile, plus an Add pill |
+| Bottom tabs, green when active | Dashboard, Plans, Accounts, Profile, plus an Add pill |
 
 ## 4. Left behind
 
@@ -48,9 +48,9 @@ Light and dark both exist, and the app follows the system theme. `[stated]` Dark
 
 ## 6. Current scope
 
-Tier A: sign-in and sign-up, the dashboard (including monthly analytics figures), and the add-transaction sheet. Tier B at low fidelity: Categories, Category detail, Accounts, Profile, and the account form sheet. Yearly reports and reversible transaction removal are MVP requirements but their screen designs are not yet specified. Debts and AI are out of scope.
+Tier A: sign-in and sign-up, the dashboard (including monthly analytics figures), and the add-transaction sheet. Tier B at low fidelity: Plans, Category detail, Accounts, Profile, and the account form sheet. Yearly reports and reversible transaction removal are MVP requirements but their screen designs are not yet specified. Debts and AI are out of scope.
 
-**Implementation status:** sign-in and sign-up are implemented. The signed-in app has a tab shell; its Dashboard route is `apps/mobile/src/app/(tabs)/index.tsx`, which renders a greeting, current-month label, a summary computed from the empty `apps/mobile/constants/mockEmpty.ts` fixture, four non-functional Explore cards, and empty states for My Accounts and Recent Transactions. The current summary amounts are zero. `apps/mobile/constants/mockFilled.ts` contains sample accounts and transactions but is not used by the route; no finance figures are live user data. The My Accounts empty-state action opens the Accounts placeholder; Recent Transactions has no View All action while empty. The Accounts tab itself, Categories, and Add remain placeholders; analytics beyond the displayed summary, transaction entry, and the account form are design-only. Profile is a proposed destination; Settings is the current route for theme controls and sign-out.
+**Implementation status:** sign-in and sign-up are implemented. The signed-in app has a tab shell; its Dashboard route is `apps/mobile/src/app/(tabs)/index.tsx`, which renders a greeting, current-month label, a summary computed from the empty `apps/mobile/constants/mockEmpty.ts` fixture, four non-functional Explore cards, and empty states for My Accounts and Recent Transactions. The current summary amounts are zero. `apps/mobile/constants/mockFilled.ts` contains sample accounts and transactions but is not used by the route; no finance figures are live user data. The My Accounts empty-state action opens the Accounts placeholder; Recent Transactions has no View All action while empty. The Accounts tab itself, Plans, and Add remain placeholders; analytics beyond the displayed summary, transaction entry, and the account form are design-only. Profile is a proposed destination; Settings is the current route for theme controls and sign-out.
 
 The wordmark is the word "Balansi" in Nunito Sans. No Balansi logo or app icon has been designed; the configured app icon is still the Expo starter artwork. Do not treat it as approved brand art or invent a symbol. `[stated]`
 

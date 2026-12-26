@@ -1,6 +1,6 @@
 # Balansi: Screen Specifications
 
-> **Scope:** sign-in and sign-up, dashboard, the analytics figures on that dashboard, the add-transaction sheet (Tier A, fully specified), and the Categories, Category detail, Accounts, and Profile screens (Tier B, low fidelity). Sign-in/sign-up are implemented. The Dashboard currently uses an empty mock fixture, producing zero summary amounts and empty states for My Accounts and Recent Transactions; it has no live finance data. Categories, Accounts, and Add remain placeholders. Apart from auth, current navigation, and explicitly noted implementation details, these specs are product direction.
+> **Scope:** sign-in and sign-up, dashboard, the analytics figures on that dashboard, the add-transaction sheet (Tier A, fully specified), and the Plans, Category detail, Accounts, and Profile screens (Tier B, low fidelity). Sign-in/sign-up are implemented. The Dashboard currently uses an empty mock fixture, producing zero summary amounts and empty states for My Accounts and Recent Transactions; it has no live finance data. Plans, Accounts, and Add remain placeholders. Apart from auth, current navigation, and explicitly noted implementation details, these specs are product direction.
 > **Tokens:** `DESIGN_TOKENS.md`. **Parts:** `COMPONENT_INVENTORY.md`. **Direction:** `DESIGN_BRIEF.md`.
 > **Tags:** `[stated]` from `PRD.md` or approved by the owner in Phase 3. `[proposed]` my draft, not yet approved.
 > **Out of scope:** debts, AI, recurring transactions, transfers, and currency conversion. Yearly reports and reversible transaction removal are in MVP scope; their detailed screen designs remain to be specified.
@@ -27,9 +27,9 @@ Overlays
   account-form           Bottom sheet                       Tier B
 ```
 
-Current destinations are Dashboard (`index`), Categories, Accounts, and Settings, with a center Add action slot. The tab metadata and icon mapping live in `apps/mobile/constants/data.ts` and `constants/icons.ts`; the bar uses theme variables for active/inactive tint, surface, and border. It overlays tab screens at the bottom edge with a fixed 65pt height and does not reserve the device bottom inset, allowing the iOS Home indicator to overlap it. Screen content continues to respect safe areas. The operating system controls the indicator's appearance and opacity. Navigation SVGs have filled and outlined variants. Settings is the current destination for theme controls and sign out. Profile remains the planned product destination; it has not replaced Settings in the route tree.
+Current destinations are Dashboard (`index`), Plans, Accounts, and Settings, with a center Add action slot. The tab metadata and icon mapping live in `apps/mobile/constants/data.ts` and `constants/icons.ts`; the bar uses theme variables for active/inactive tint, surface, and border. It overlays tab screens at the bottom edge with a fixed 65pt height and does not reserve the device bottom inset, allowing the iOS Home indicator to overlap it. Screen content continues to respect safe areas. The operating system controls the indicator's appearance and opacity. Navigation SVGs have filled and outlined variants. Settings is the current destination for theme controls and sign out. Profile remains the planned product destination; it has not replaced Settings in the route tree.
 
-The Dashboard tab route is `apps/mobile/src/app/(tabs)/index.tsx`; Categories and Accounts currently render placeholder labels, and Add is a placeholder route. The Dashboard has no separate feature screen and currently renders a summary from the empty `mockEmpty.ts` fixture rather than live data. The onboarding route was removed, and the Dashboard no longer links to it. The tab bar includes a raised center Add action that opens the Add transaction placeholder route.
+The Dashboard tab route is `apps/mobile/src/app/(tabs)/index.tsx`; Plans and Accounts currently render placeholder labels, and Add is a placeholder route. The Dashboard has no separate feature screen and currently renders a summary from the empty `mockEmpty.ts` fixture rather than live data. The onboarding route was removed, and the Dashboard no longer links to it. The tab bar includes a raised center Add action that opens the Add transaction placeholder route.
 
 Add is a circular primary action raised at the center of the tab bar. It stays visible across tab destinations and opens the Add transaction route. It is a floating action, not a fifth tab.
 
@@ -143,7 +143,7 @@ Proposed additions: subcategory, a month control instead of a calendar, an optio
 
 These are blueprints for future destinations; the current signed-in routes still render placeholders. Detailed visual passes come later.
 
-- **Categories.** Title and month control. One category row per category with the month's actual and expected totals and the share bar. Tap opens Category detail. The Add pill is visible.
+- **Plans.** Title and month control. One category row per category with the month's actual and expected totals and the share bar. Tap opens Category detail. The Add pill is visible.
 - **Category detail.** Header with the category name, the month total, and the month control. Below it, the transaction rows for that month, newest first, with a paginated list. Rows are not pressable. The Add pill is visible. Empty: "No [category] transactions this month."
 - **Accounts.** Account rows (name, purpose, balance) and a total. An "Add account" primary button opens the account form sheet. Balances can be entered/edited by hand and change when an actual transaction selects that account. Empty: "No accounts yet. Add one to see what you hold."
 - **Account form sheet.** Name, kind (bank or wallet), purpose, balance. Primary button "Save account".

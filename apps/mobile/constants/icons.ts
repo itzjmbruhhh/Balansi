@@ -17,12 +17,16 @@ import goalsOutlined from '@/assets/icons/outlined/list-check-solid-outlined.svg
 import subscriptionsOutlined from '@/assets/icons/outlined/credit-card-outlined.svg';
 import AIOutlined from '@/assets/icons/outlined/question-solid-outlined.svg';
 import receiptOutlined from '@/assets/icons/outlined/receipt-outlined.svg';
+import assignmentFilled from '@/assets/icons/filled/assignment-filled.svg';
+import assignmentOutlined from '@/assets/icons/outlined/assignment-outlined.svg';
 
 export const icons = {
   homeFilled,
   homeOutlined,
   categoryFilled,
   categoryOutlined,
+  assignmentFilled,
+  assignmentOutlined,
   settingsFilled,
   settingsOutlined,
   walletFilled,
