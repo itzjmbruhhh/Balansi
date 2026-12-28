@@ -193,6 +193,7 @@ Shadows are warm and rare. Rows stay flat.
 | `motion-ticker` | 300ms ease-out | Hero, left over, and summary amounts when they change |
 | `motion-press` | scale 0.98, 80ms ease-out | Card and button press; the Add tab button also shifts from `action` to `action-pressed` while held |
 | `motion-tab` | 120ms color crossfade | Active tab |
+| `motion-sheet` | Backdrop fades over 180ms on open and 160ms on close; sheet slides over 260ms on open and 220ms on close | The backdrop fades separately from the sheet to keep the overlay calm; both transitions are disabled when reduce motion is enabled |
 
 Respect the system reduce-motion setting. Haptics are undecided. Do not add them in the spec.
 
