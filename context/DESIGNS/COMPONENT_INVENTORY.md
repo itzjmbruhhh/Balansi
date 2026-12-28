@@ -130,6 +130,8 @@ Parts: grab area, title in `type-subtitle`, body, full-width primary button.
 
 States: open, saving (button busy, fields still showing their values), error (message in `negative-text` with the retry copy, values kept).
 
+The backdrop fades while the sheet slides from the screen edge. Both transitions are disabled when reduce motion is enabled.
+
 Close: scrim tap, close control (at least 44pt, accessible name "Close"), system back. If an amount has been typed, closing opens the system discard alert (M4).
 
 In-sheet pane: the category and subcategory picker slides in inside the same sheet with a back arrow. Sheets are never stacked. `[stated]`
@@ -144,7 +146,7 @@ Active: filled icon and label in `action-text`. Inactive: `text-tertiary`. No pi
 
 Current destinations: Dashboard (`index`, tab label "Home"), Plans (tab label "Plans"), Accounts, and Settings. Profile is the planned product destination; the Settings route currently owns theme controls and sign out.
 
-Add action: 70pt circular primary button raised at the center of the tab bar with a fixed dark plus icon and a theme-aware surface outline. It opens the Add transaction route. `[implemented]`
+Add action: 70pt circular primary button raised at the center of the tab bar with a fixed dark plus icon and a theme-aware surface outline. It opens the Add transaction sheet over the current tab. `[implemented]`
 
 ## 15. Tier B additions `[proposed]`, approved at low fidelity
 
@@ -160,7 +162,7 @@ Add action: 70pt circular primary button raised at the center of the tab bar wit
 
 | ID | Type | Use | Status |
 |---|---|---|---|
-| M1 | Bottom sheet, tall | Add transaction | Tier A |
+| M1 | Bottom sheet, tall | Add transaction | Empty sheet shell implemented; entry fields and save behavior are not implemented |
 | M2 | In-sheet pane | Category and subcategory picker | Tier A |
 | M3 | Bottom sheet, short | Add or edit account | Tier B |
 | M4 | System alert | "Discard this entry?" when closing a filled sheet | Approved |

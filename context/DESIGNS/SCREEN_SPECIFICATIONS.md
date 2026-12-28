@@ -29,9 +29,9 @@ Overlays
 
 Current destinations are Dashboard (`index`), Plans, Accounts, and Settings, with a center Add action slot. The tab metadata and icon mapping live in `apps/mobile/constants/data.ts` and `constants/icons.ts`; the bar uses theme variables for active/inactive tint, surface, and border. It overlays tab screens at the bottom edge with a fixed 65pt height and does not reserve the device bottom inset, allowing the iOS Home indicator to overlap it. Screen content continues to respect safe areas. The operating system controls the indicator's appearance and opacity. Navigation SVGs have filled and outlined variants. Settings is the current destination for theme controls and sign out. Profile remains the planned product destination; it has not replaced Settings in the route tree.
 
-The Dashboard tab route is `apps/mobile/src/app/(tabs)/index.tsx`; Plans and Accounts currently render placeholder labels, and Add is a placeholder route. The Dashboard has no separate feature screen and currently renders a summary from the empty `mockEmpty.ts` fixture rather than live data. The onboarding route was removed, and the Dashboard no longer links to it. The tab bar includes a raised center Add action that opens the Add transaction placeholder route.
+The Dashboard tab route is `apps/mobile/src/app/(tabs)/index.tsx`; Plans and Accounts currently render placeholder labels. The Add route remains a placeholder; the center Add action opens the empty transaction sheet over the currently selected tab. The sheet has a title and close controls but no entry fields or save behavior. The Dashboard has no separate feature screen and currently renders a summary from the empty `mockEmpty.ts` fixture rather than live data. The onboarding route was removed, and the Dashboard no longer links to it.
 
-Add is a circular primary action raised at the center of the tab bar. It stays visible across tab destinations and opens the Add transaction route. It is a floating action, not a fifth tab.
+Add is a circular primary action raised at the center of the tab bar. It stays visible across tab destinations and opens the Add transaction sheet without replacing the selected tab. It is a floating action, not a fifth tab.
 
 ## 2. Sign in and account creation (F-001)
 

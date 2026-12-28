@@ -5,6 +5,7 @@
 @import "nativewind/theme";
 @import "./styles/home.css";
 @import "./styles/tabs.css";
+@import "./styles/components.css";
 
 :root {
   /* Color palette */

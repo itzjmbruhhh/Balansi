@@ -1,0 +1,41 @@
+@layer components {
+  .component-modal-backdrop {
+    @apply flex-1 justify-end;
+  }
+
+  .component-modal-scrim {
+    @apply absolute inset-0 bg-light-scrim;
+  }
+
+  .component-modal-scrim-dismiss {
+    @apply absolute inset-0;
+  }
+
+  .component-modal-sheet {
+    @apply max-h-[90%] rounded-t-[24px] bg-surface px-5 pt-3;
+  }
+
+  .component-modal-header {
+    @apply min-h-11 flex-row items-center justify-between gap-3;
+  }
+
+  .component-modal-title {
+    @apply min-w-0 flex-1 text-subtitle-size leading-subtitle font-[800] text-foreground;
+  }
+
+  .component-modal-close {
+    @apply size-11 items-center justify-center rounded-full active:bg-surface-secondary;
+  }
+
+  .component-modal-close-label {
+    @apply text-2xl leading-7 text-foreground;
+  }
+
+  .component-modal-content {
+    @apply min-h-28;
+  }
+
+  .component-modal-bottom-inset {
+    @apply bg-surface;
+  }
+}
