@@ -5,7 +5,7 @@
 > **Source anatomy:** `DESIGNS/DESIGN.md` sections 4 and 6. Balansi names and content overrides are in `DESIGN.md`.
 > **Tags:** `[stated]` owner-approved (Phase 3). `[proposed]` draft.
 > **Out of scope:** partner-brand rows, notification bell, milestone illustrations, projection charts, invest range switch (1D / 1W / 1Y), gradients outside the current Dashboard Total Owned card.
-> **Implementation status:** the shared auth controls, initial tab bar, Dashboard Total Owned summary card, Explore cards, My Accounts and Recent Transactions sections, and their empty states exist. The Dashboard currently uses an empty mock fixture, so account cards and transaction rows are not displayed. Other components below describe design targets unless explicitly labeled current; they are not evidence that the corresponding screens or finance flows are implemented.
+> **Implementation status:** the shared auth controls, initial tab bar, Dashboard Total Owned summary card, Explore cards, My Accounts and Recent Transactions sections, and their empty states exist. The Dashboard currently supplies populated sample data from `apps/mobile/constants/mockFilled.ts`, so sample account cards and transaction rows are displayed; the empty states are present but not shown with this fixture. These records are not live or user-scoped finance data. Other components below describe design targets unless explicitly labeled current; they are not evidence that the corresponding screens or finance flows are implemented.
 
 Variants listed here are the ones the reference already defines, plus the Tier B additions in section 15. No extra visual styles.
 
